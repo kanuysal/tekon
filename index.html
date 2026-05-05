@@ -4,25 +4,25 @@
         <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
         <meta name="description" content="INTERLOOMS es una consultoría líder especializada en el reciclaje textil y maquinaria de alta gama. Colaboramos con Balkan Recycling y Kavurlar Prensa para ofrecer soluciones sostenibles e innovadoras en la industria textil global." />
         <meta name="keywords" content="INTERLOOMS, reciclaje textil, maquinaria textil, Balkan Recycling, Kavurlar Prensa, fibras recicladas, hilos de algodón, consultoría textil, Alcoy, España">
-        <meta itemprop="name" content="HOME" />
-        <meta itemprop="image" content="./assets/icons/og.jpg" />
+        <meta itemprop="name" content="Maquinaria Textil - INTERLOOMS" />
+        <meta itemprop="image" content="./assets/uploads/projects/kavurlar/double-box.jpg" />
 
         <meta name="robots" content="index, follow">
         <meta name="GOOGLEBOT" content="index, follow" />
 
-        <title>HOME // INTERLOOMS</title>
+        <title>Maquinaria Textil - INTERLOOMS</title>
 
         <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
         <!-- FACEBOOK OPEN GRAPH -->
         <!-- >>>>>>>>>>>>>>>>>>>>-->
         <meta property="fb:app_id" data-insta="" content="">
-        <meta property="og:site_name" content="HOME"> 
-        <meta property="og:title" content="HOME">
+        <meta property="og:site_name" content="Maquinaria Textil - INTERLOOMS"> 
+        <meta property="og:title" content="Maquinaria Textil - INTERLOOMS">
         <meta property="og:url" content="/">
         <meta property="og:type" content="website">
         <meta property="og:description" content="INTERLOOMS es una consultoría líder especializada en el reciclaje textil y maquinaria de alta gama. Colaboramos con Balkan Recycling y Kavurlar Prensa para ofrecer soluciones sostenibles e innovadoras en la industria textil global.">
-        <meta property="og:image" content="./assets/icons/og.jpg" />
+        <meta property="og:image" content="./assets/uploads/projects/kavurlar/double-box.jpg" />
         <!-- >>>>>>>>>>>>>>>>>>>>-->
 
         <!-- TWITTER CARD -->
@@ -31,7 +31,7 @@
         <meta name="web:url" content="/">
         <meta name="web:site" content="@interlooms">
         <meta name="web:description" content="INTERLOOMS es una consultoría líder especializada en el reciclaje textil y maquinaria de alta gama. Colaboramos con Balkan Recycling y Kavurlar Prensa para ofrecer soluciones sostenibles e innovadoras en la industria textil global.">
-        <meta name="web:image" content="./assets/icons/og.jpg">
+        <meta name="web:image" content="./assets/uploads/projects/kavurlar/double-box.jpg">
         <!-- >>>>>>>>>>>>>-->
 
         
@@ -64,53 +64,79 @@
 
         <style>
             .homepage_slogan {
-                position: fixed !important;
-                bottom: 5vh !important;
-                left: 50% !important;
-                transform: translateX(-50%) !important;
-                width: 90% !important;
-                max-width: 1200px !important;
-                display: grid !important;
-                grid-template-columns: 1.5fr 1fr !important;
-                align-items: end !important;
-                gap: 2em !important;
-                z-index: 999999 !important;
-                pointer-events: none !important;
-                opacity: 1 !important;
-                color: #ffffff !important;
+                position: fixed;
+                bottom: 4vh;
+                left: 50%;
+                transform: translateX(-50%) translateY(150%); /* Start completely below the screen */
+                width: 90%;
+                max-width: 1200px;
+                display: grid;
+                grid-template-columns: 1.5fr 1fr;
+                align-items: end;
+                gap: 2em;
+                z-index: 100000;
+                pointer-events: none;
+                opacity: 0;
+                transition: transform 1.5s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 1s;
                 mix-blend-mode: normal !important;
-                visibility: visible !important;
+                color: #fff !important;
+            }
+            .homepage_slogan.active {
+                transform: translateX(-50%) translateY(0);
+                opacity: 1;
             }
             .homepage_slogan p {
-                font-family: museo-sans, sans-serif !important;
-                font-size: clamp(1rem, 1.2vw, 1.4rem) !important;
-                font-weight: 300 !important;
-                line-height: 1.5em !important;
-                margin: 0 !important;
-                text-transform: uppercase !important;
-                letter-spacing: 0.1em !important;
-                text-align: left !important;
-                color: #ffffff !important;
-                opacity: 1 !important;
-                visibility: visible !important;
+                font-family: museo-sans, "Helvetica Neue", Helvetica, sans-serif;
+                font-size: clamp(1rem, 1.2vw, 1.4rem);
+                font-weight: 300;
+                line-height: 1.5em;
+                margin: 0;
+                text-transform: uppercase;
+                letter-spacing: 0.1em;
+                text-align: left;
+                color: #fff !important;
             }
             .homepage_slogan .signature {
-                font-family: "Prisma", sans-serif !important;
-                font-size: clamp(3rem, 5vw, 5rem) !important;
-                text-align: right !important;
-                margin: 0 !important;
-                color: #ffffff !important;
-                opacity: 1 !important;
-                visibility: visible !important;
+                font-family: "Prisma", sans-serif;
+                font-size: clamp(3rem, 5vw, 5rem);
+                text-align: right;
+                margin: 0;
+                color: #fff !important;
             }
+
             @media (max-width: 768px) {
                 .homepage_slogan {
-                    grid-template-columns: 1fr !important;
+                    grid-template-columns: 1fr;
+                    text-align: center;
+                    bottom: 2vh;
+                    gap: 0.5em;
                 }
                 .homepage_slogan p, .homepage_slogan .signature {
-                    text-align: center !important;
+                    text-align: center;
                 }
             }
+        </style>
+        
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                var slogan = document.querySelector('.homepage_slogan');
+                if (!slogan) return;
+
+                // Show after 5 seconds
+                setTimeout(function() {
+                    slogan.classList.add('active');
+                }, 5000);
+
+                // Hide on any button/link click
+                document.addEventListener('click', function(e) {
+                    if (e.target.closest('button') || e.target.closest('a')) {
+                        slogan.classList.remove('active');
+                        // Optional: Fade out faster
+                        slogan.style.transition = 'transform 0.8s ease-in, opacity 0.5s';
+                    }
+                }, true);
+            });
+        </script>
     </style>
     
 
@@ -628,5 +654,11 @@ document.addEventListener('click', function(e) {
     </script>
     <link rel="stylesheet" href="./css/styles.css">
     <script type="module" src="./js/main.js"></script>
+
+    <!-- HOMEPAGE SLOGAN (RE-INJECTED) -->
+    <div class="homepage_slogan">
+        <p>Ingenieros interdisciplinarios han unido sus fuerzas.<br>Vuestros socios en el reciclaje y empacado textil.</p>
+        <div class="signature">INTERLOOMS</div>
+    </div>
 </body>
 </html>
