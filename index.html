@@ -77,33 +77,95 @@
                 transition: opacity 0.3s ease-in-out;
             }
 
+            
             .homepage_slogan {
-                position: fixed;
-                bottom: 5vh;
-                left: 5%;
+                position: absolute;
+                bottom: 4vh;
+                left: 50%;
+                transform: translateX(-50%) translateY(0);
                 width: 90%;
+                max-width: 1200px;
                 display: grid;
                 grid-template-columns: 1.5fr 1fr;
                 align-items: end;
                 gap: 2em;
-                z-index: 10000;
+                z-index: 1000;
                 pointer-events: none;
                 opacity: 0;
-                transform: translateY(20px);
                 transition: opacity 1.5s 2s, transform 1.5s 2s;
                 mix-blend-mode: normal !important;
-                color: #ffffff !important; opacity: 1 !important;
+                color: #fff !important;
             }
             body.cssloaded .homepage_slogan {
                 opacity: 1;
-                transform: translateY(0);
             }
+            /* Hide when billboards are open */
             body.capabilities_billboards_open .homepage_slogan,
             body.project_billboards_open .homepage_slogan,
             body.menuOpen .homepage_slogan {
-                opacity: 0 !important;
-                transition: opacity 0.3s ease-out;
+                display: none !important;
             }
+    
+            body.cssloaded 
+            .homepage_slogan {
+                position: absolute;
+                bottom: 4vh;
+                left: 50%;
+                transform: translateX(-50%) translateY(0);
+                width: 90%;
+                max-width: 1200px;
+                display: grid;
+                grid-template-columns: 1.5fr 1fr;
+                align-items: end;
+                gap: 2em;
+                z-index: 1000;
+                pointer-events: none;
+                opacity: 0;
+                transition: opacity 1.5s 2s, transform 1.5s 2s;
+                mix-blend-mode: normal !important;
+                color: #fff !important;
+            }
+            body.cssloaded .homepage_slogan {
+                opacity: 1;
+            }
+            /* Hide when billboards are open */
+            body.capabilities_billboards_open .homepage_slogan,
+            body.project_billboards_open .homepage_slogan,
+            body.menuOpen .homepage_slogan {
+                display: none !important;
+            }
+    
+            body.capabilities_billboards_open .homepage_slogan,
+            body.project_billboards_open .homepage_slogan,
+            body.menuOpen 
+            .homepage_slogan {
+                position: absolute;
+                bottom: 4vh;
+                left: 50%;
+                transform: translateX(-50%) translateY(0);
+                width: 90%;
+                max-width: 1200px;
+                display: grid;
+                grid-template-columns: 1.5fr 1fr;
+                align-items: end;
+                gap: 2em;
+                z-index: 1000;
+                pointer-events: none;
+                opacity: 0;
+                transition: opacity 1.5s 2s, transform 1.5s 2s;
+                mix-blend-mode: normal !important;
+                color: #fff !important;
+            }
+            body.cssloaded .homepage_slogan {
+                opacity: 1;
+            }
+            /* Hide when billboards are open */
+            body.capabilities_billboards_open .homepage_slogan,
+            body.project_billboards_open .homepage_slogan,
+            body.menuOpen .homepage_slogan {
+                display: none !important;
+            }
+    
 
             .homepage_slogan p {
                 font-family: museo-sans, "Helvetica Neue", Helvetica, sans-serif;
@@ -123,11 +185,35 @@
             }
 
             @media (max-width: 768px) {
-                .homepage_slogan {
-                    grid-template-columns: 1fr;
-                    bottom: 2vh;
-                    gap: 0.5em;
-                }
+                
+            .homepage_slogan {
+                position: absolute;
+                bottom: 4vh;
+                left: 50%;
+                transform: translateX(-50%) translateY(0);
+                width: 90%;
+                max-width: 1200px;
+                display: grid;
+                grid-template-columns: 1.5fr 1fr;
+                align-items: end;
+                gap: 2em;
+                z-index: 1000;
+                pointer-events: none;
+                opacity: 0;
+                transition: opacity 1.5s 2s, transform 1.5s 2s;
+                mix-blend-mode: normal !important;
+                color: #fff !important;
+            }
+            body.cssloaded .homepage_slogan {
+                opacity: 1;
+            }
+            /* Hide when billboards are open */
+            body.capabilities_billboards_open .homepage_slogan,
+            body.project_billboards_open .homepage_slogan,
+            body.menuOpen .homepage_slogan {
+                display: none !important;
+            }
+    
                 .homepage_slogan p, .homepage_slogan .signature {
                     text-align: center;
                 }
@@ -525,10 +611,10 @@ document.addEventListener('click', function(e) {
                 <circle cx="50" cy="50" r="50"/>
               </svg>
               <div class="size_wrapper">
-                <img src="https://www.kavurlar.com.tr/timthumb.php?src=uploads/WhatsApp Image 2026-03-02 at 13.12.18.jpg&amp;h=300&amp;w=300&amp;zc=1" alt="">
+                <img class="lazy" data-src="./assets/uploads/projects/kavurlar/horizontal-baling.jpg" alt="">
               </div>
             </div>
-            <p class="title">Cukur Tip Pres</p>
+            <p class="title">Prensa tipo pozo</p>
             <svg class="dotted_line" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 10 100">
               <line x1="5" y1="0" x2="5" y2="100" />
             </svg> 
@@ -546,10 +632,10 @@ document.addEventListener('click', function(e) {
                 <circle cx="50" cy="50" r="50"/>
               </svg>
               <div class="size_wrapper">
-                <img src="https://www.kavurlar.com.tr/timthumb.php?src=uploads/WhatsApp Image 2026-03-25 at 14.42.21.jpg&amp;h=300&amp;w=300&amp;zc=1" alt="">
+                <img class="lazy" data-src="./assets/uploads/projects/kavurlar/fiber-baling.jpg" alt="">
               </div>
             </div>
-            <p class="title">Tam Otomatik Elyaf Presi</p>
+            <p class="title">Prensa de fibra automática</p>
             <svg class="dotted_line" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 10 100">
               <line x1="5" y1="0" x2="5" y2="100" />
             </svg> 
@@ -567,10 +653,10 @@ document.addEventListener('click', function(e) {
                 <circle cx="50" cy="50" r="50"/>
               </svg>
               <div class="size_wrapper">
-                <img src="https://www.kavurlar.com.tr/timthumb.php?src=uploads/KAVURLAR -120.jpg&amp;h=300&amp;w=300&amp;zc=1" alt="">
+                <img class="lazy" data-src="./assets/uploads/projects/kavurlar/double-box.jpg" alt="">
               </div>
             </div>
-            <p class="title">Pamuk Presi</p>
+            <p class="title">Prensa de algodón</p>
             <svg class="dotted_line" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 10 100">
               <line x1="5" y1="0" x2="5" y2="100" />
             </svg> 
