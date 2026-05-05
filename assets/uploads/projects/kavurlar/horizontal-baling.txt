@@ -1,0 +1,10 @@
+Horizontal Baling Press
+ Kavurlar
+HCB: Another solution which is designed horizontally for baling cotton,fiber,wool and shoddy horizontally.
+
+Horizontal Bale Press
+
+MODEL	PRODUCT DESCRIPTION	CHAMBER SIZE	CAPACITY	FORCE POWER	BALE WEIGHT
+HCB 30	Horizontal Bale Press	55 X 75 cm	3-4 bales / hour	30 Tons	120 KG
+HCB 60	Horizontal Bale Press	75 X 75 cm	3-4 bales / hour	60 Tons	190 KG
+ 

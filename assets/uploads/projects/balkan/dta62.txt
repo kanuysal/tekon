@@ -1,0 +1,3 @@
+Control panel is movable and can be reached from every side of machine. The conveyor belt can be used as an option with the metal detector.
+
+Metal detector can be detects metal alloys that may be possible in the feeded metarial. Conveyor belt speed can be adjusted with frequency control, so we can adjust the cutted material size. Material delivery to the cutter blades between the conveyor band and pressed with high pressure feeding cylinders. So we can reach high capacity and uniformity. Machine has one eccentric upper blade and one below fixed blade.

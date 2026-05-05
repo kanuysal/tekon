@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en" class="first">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta
+      name="description"
+      content="INTERLOOMS is a digital creative agency specializing in the use of technologies as a design tool. We create immersive and boundary pushing content that engages people in unique brand experiences."
+    />
+    <meta
+      name="keywords"
+      content="Production Company, Viral, Digital, Agency, Digital Agency, Digital Studio, WebGL, ThreeJS, AR, Augmented Reality, VR, Virtual Reality, Marketing, Films, Movies, 360, Video, Games, Game, Animation, 3D, Design, Web Design, Development, Web Development, Portfolio, Creative, Creative Studio, Creative Agency, The Flock"
+    />
+    <meta itemprop="name" content="GAMES" />
+    <meta itemprop="image" content="../../assets/icons/og.jpg" />
+
+    <meta name="robots" content="index, follow" />
+    <meta name="GOOGLEBOT" content="index, follow" />
+
+    <title>GAMES // INTERLOOMS</title>
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+
+    <!-- FACEBOOK OPEN GRAPH -->
+    <!-- >>>>>>>>>>>>>>>>>>>>-->
+    <meta property="fb:app_id" data-insta="" content="" />
+    <meta property="og:site_name" content="GAMES" />
+    <meta property="og:title" content="GAMES" />
+    <meta property="og:url" content="/" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:description"
+      content="INTERLOOMS is a digital creative agency specializing in the use of technologies as a design tool. We create immersive and boundary pushing content that engages people in unique brand experiences."
+    />
+    <meta property="og:image" content="../../assets/icons/og.jpg" />
+    <!-- >>>>>>>>>>>>>>>>>>>>-->
+
+    <!-- TWITTER CARD -->
+    <!-- >>>>>>>>>>>>>-->
+    <meta name="web:card" content="summary_large_image" />
+    <meta name="web:url" content="/" />
+    <meta name="web:site" content="@interlooms" />
+    <meta
+      name="web:description"
+      content="INTERLOOMS is a digital creative agency specializing in the use of technologies as a design tool. We create immersive and boundary pushing content that engages people in unique brand experiences."
+    />
+    <meta name="web:image" content="../../assets/icons/og.jpg" />
+    <!-- >>>>>>>>>>>>>-->
+
+    <link
+      rel="apple-touch-icon"
+      sizes="57x57"
+      href="../../assets/icons/apple-touch-icon-57x57.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="114x114"
+      href="../../assets/icons/apple-touch-icon-114x114.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="72x72"
+      href="../../assets/icons/apple-touch-icon-72x72.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="144x144"
+      href="../../assets/icons/apple-touch-icon-144x144.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="60x60"
+      href="../../assets/icons/apple-touch-icon-60x60.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="120x120"
+      href="../../assets/icons/apple-touch-icon-120x120.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="76x76"
+      href="../../assets/icons/apple-touch-icon-76x76.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="152x152"
+      href="../../assets/icons/apple-touch-icon-152x152.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      href="../../assets/icons/favicon-196x196.png"
+      sizes="196x196"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      href="../../assets/icons/favicon-96x96.png"
+      sizes="96x96"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      href="../../assets/icons/favicon-32x32.png"
+      sizes="32x32"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      href="../../assets/icons/favicon-16x16.png"
+      sizes="16x16"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      href="../../assets/icons/favicon-128.png"
+      sizes="128x128"
+    />
+    <meta name="application-name" content="&nbsp;" />
+    <meta name="msapplication-TileColor" content="#FFFFFF" />
+    <meta
+      name="msapplication-TileImage"
+      content="../../assets/icons/mstile-144x144.png"
+    />
+    <meta
+      name="msapplication-square70x70logo"
+      content="../../assets/icons/mstile-70x70.png"
+    />
+    <meta
+      name="msapplication-square150x150logo"
+      content="../../assets/icons/mstile-150x150.png"
+    />
+    <meta
+      name="msapplication-wide310x150logo"
+      content="../../assets/icons/mstile-310x150.png"
+    />
+    <meta
+      name="msapplication-square310x310logo"
+      content="../../assets/icons/mstile-310x310.png"
+    />
+    
+
+    <script>
+      window.site_path = "../../";
+    </script>
+
+    <link rel="stylesheet" href="https://use.typekit.net/lad8zyj.css" />
+
+    <style>
+      :root {
+        --num_capabilities: 5;
+        --screen_width: 0px;
+      }
+
+      body {
+        opacity: 0;
+        background-color: #edb735;
+      }
+                body.menuOpen #shell { opacity: 0 !important; transition: opacity 0.3s ease-in-out; }
+        </style>
+
+    <script>
+      // Ultimate force navigation fix
+      document.addEventListener(
+        "click",
+        function (e) {
+          var link = e.target.closest("a");
+          if (
+            link &&
+            link.getAttribute("href") &&
+            !link.getAttribute("target") &&
+            !link.hasAttribute("download")
+          ) {
+            var href = link.getAttribute("href");
+            if (
+              href.startsWith(".") ||
+              href.startsWith("/") ||
+              href.includes(window.location.host)
+            ) {
+              // Bypass SPA routing by forcing a manual location change
+              e.preventDefault();
+              e.stopPropagation();
+              window.location.href = href;
+            }
+          }
+        },
+        true,
+      );
+    </script>
+  
+        <link rel="icon" type="image/png" href="../../assets/icons/favicon.png" />
+        <link rel="apple-touch-icon" href="../../assets/icons/favicon.png" />
+    </head>
+  <body data-section="capabilities">
+    <svg class="symbols" style="display: none">
+
+    <symbol id="icon-web" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none" />
+        <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-family="Arial" font-size="12" font-weight="bold" fill="currentColor">W</text>
+    </symbol>
+    
+    <symbol id="icon-linkedin" viewBox="0 0 24 24">
+        <rect x="2" y="2" width="20" height="20" rx="4" fill="currentColor" />
+        <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-family="Arial" font-size="10" font-weight="bold" fill="#000">in</text>
+    </symbol>
+    
+      
+
+      <symbol id="icon-facebook" viewBox="0 0 30 30">
+        <path
+          d="M16.5,11.45c0,0-0.01-1.49,0.01-2.22c0.01-0.41,0.18-0.57,0.59-0.59c0.71-0.02,2.35-0.02,2.35-0.02V4.96c0,0-1.06,0-1.59,0 c-0.92-0.01-1.85-0.01-2.76,0.2c-0.8,0.18-1.51,0.51-2.02,1.17c-0.49,0.62-0.67,1.35-0.69,2.12c-0.03,0.93-0.03,3.02-0.03,3.02 h-2.01v3.43h2.04l0,9.88h4.1l0-9.88h2.72l0.31-3.45H16.5z"
+        />
+      </symbol>
+
+      
+
+      <symbol id="icon-close" viewBox="0 0 100 100">
+        <line x1="0" y1="0" x2="100" y2="100" />
+        <line x1="0" y1="100" x2="100" y2="0" />
+      </symbol>
+
+      <symbol id="icon-play" viewBox="-5 -5 110 110">
+        <polygon points="9.62,100 9.62,0 92.23,50.89 " />
+      </symbol>
+
+      <symbol id="icon-arrow" viewBox="0 0 60 100">
+        <polyline points="58.81,69.52 30,97.19 1.19,69.52 " />
+        <line x1="30" y1="0" x2="30" y2="97.19" />
+      </symbol>
+
+      <symbol id="icon-plus" viewBox="0 0 100 100">
+        <line x1="0" y1="50" x2="100" y2="50" />
+        <line x1="50" y1="0" x2="50" y2="100" />
+      </symbol>
+
+      <symbol id="icon-link" viewBox="0 0 100 56">
+        <rect x="3.93" y="4.05" width="92.15" height="12.63" />
+        <rect x="3.93" y="26.29" width="92.15" height="25.35" />
+      </symbol>
+    </svg>
+
+    <div id="canvas_wrapper"><canvas id="glCanvas"></canvas></div>
+    <header id="mainHeader">
+  <button class="open_button" aria-label="Open Menu">
+    <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100" >
+      
+      <line x1="0" y1="23.76" x2="100" y2="23.76"/>
+      <line x1="0" y1="50.5" x2="100" y2="50.5"/>
+      <line x1="0" y1="77.24" x2="100" y2="77.24"/>
+    </svg>
+  </button>
+  <button class="close_button" aria-label="Close Menu">
+    <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" >
+      <use xlink:href="#icon-close" />
+    </svg>
+  </button>
+  <a id="reel_link" href="mailto:serkan@interlooms.com">
+    <span>CONSULTAS</span>
+    <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" >
+      <use xlink:href="#icon-play" />
+    </svg>
+  </a>
+  <nav>
+    <h1><a href="../../" style="color: inherit; text-decoration: none;">INTERLOOMS</a></h1>
+    <ul>
+      <li><a class="selected" href="../../">INICIO</a></li>
+      <li>
+        <a href="../../balkan.html" class="capabilities_link">COLABORADORES</a>
+        <ul>
+          <li><a href="../../balkan.html">BALKAN RECYCLING</a></li>
+          <li><a href="../../kavurlar.html">KAVURLAR PRENSA</a></li>
+        </ul>
+      </li>
+      <li><a href="../../work/index.html">TRABAJOS</a></li>
+      <li><a href="../../about/index.html">NOSOTROS</a></li>
+    </ul>
+    <address>
+      <a href="mailto:serkan@interlooms.com">SERKAN@INTERLOOMS.COM</a><br>
+      <a href="https://wa.me/90633623632" target="_blank" rel="noopener">CONTACTA POR WHATSAPP</a>
+      <a class="address" href="https://www.google.com/maps/search/?api=1&query=C/Santa+Rosa+38,+03802+Alcoy,+Comunidad+Valenciana+ESPAÑA" rel="noopener" target="_blank">C/Santa Rosa 38, 03802 Alcoy<br>Comunidad Valenciana ESPAÑA</a>
+      <ul class="social">
+        <li>
+          <a href="https://interlooms.com" target="_blank" rel="noopener" class="web">
+            <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" >
+              <use xlink:href="#icon-web" />
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/in/interlooms/" target="_blank" rel="noopener" class="linkedin">
+            <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" >
+              <use xlink:href="#icon-linkedin" />
+            </svg>
+          </a>
+        </li>
+      </ul>
+    </address>
+  </nav>
+  
+</header>
+    <main id="shell">
+      <section id="capabilities">
+        <div class="section_inner">
+          <div class="module text_module header_module">
+            <h1 class="outline_head">GAMES</h1>
+            <p>
+              Games are meant to be fun! Our process in building games involves
+              endless hours of playing, prototyping, and testing multiple
+              iterations. It’s a journey that we always love to take.
+            </p>
+
+            <svg
+              class="arrow"
+              viewBox="0 0 60 100"
+              version="1.1"
+              xmlns="http://www.w3.org/2000/svg"
+              xmlns:xlink="http://www.w3.org/1999/xlink"
+            >
+              <use xlink:href="#icon-arrow" />
+            </svg>
+          </div>
+
+          <div class="module gallery">
+            <div class="row uniformrow col1">
+              <div class="size_wrapper desktop">
+                <img
+                  class="lazy"
+                  data-src="../../assets/uploads/projects/games/2-new.jpg"
+                  alt=""
+                />
+              </div>
+            </div>
+
+            <div class="row uniformrow col1">
+              <div class="size_wrapper desktop">
+                <video autoplay loop muted playsinline class="gif">
+                  <source
+                    src="../../assets/uploads/projects/games/game-night-capture-render.mp4"
+                    type="video/mp4"
+                  />
+                </video>
+              </div>
+            </div>
+          </div>
+
+          <div class="module text_module left">
+            <h2>PROTOTYPING</h2>
+            <p>
+              From the initial concept till the release of the game, we push,
+              pull, tweak, and finesse our game prototypes until we achieve just
+              the right balance to pull users in and keep them wanting more.
+            </p>
+          </div>
+
+          <div class="module gallery">
+            <div class="row uniformrow col2">
+              <div class="size_wrapper square">
+                <video autoplay loop muted playsinline class="gif">
+                  <source
+                    src="../../assets/uploads/projects/games/prototypes-thumb.mp4"
+                    type="video/mp4"
+                  />
+                </video>
+              </div>
+
+              <div class="size_wrapper square">
+                <video autoplay loop muted playsinline class="gif">
+                  <source
+                    src="../../assets/uploads/projects/games/batclimb-capture-render-sq2.mp4"
+                    type="video/mp4"
+                  />
+                </video>
+              </div>
+            </div>
+          </div>
+
+          <div class="module text_module right">
+            <h2><strong>Graphics Creation</strong></h2>
+            <p>
+              Once we have a good feel for game mechanics we start creating the
+              visual look and feel for the game. This can take many forms
+              depending on the game, from illustrated pixel art to custom
+              modeled 3D and anywhere in between.
+            </p>
+          </div>
+
+          <div class="module gallery">
+            <div class="row uniformrow col1">
+              <div class="size_wrapper desktop">
+                <img
+                  class="lazy"
+                  data-src="../../assets/uploads/projects/games/art.jpg"
+                  alt=""
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="module gallery">
+            <div class="row uniformrow col2">
+              <div class="size_wrapper desktop">
+                <img
+                  class="lazy"
+                  data-src="../../assets/uploads/projects/games/storks-1.jpg"
+                  alt=""
+                />
+              </div>
+
+              <div class="size_wrapper desktop">
+                <img
+                  class="lazy"
+                  data-src="../../assets/uploads/projects/games/storks-2.jpg"
+                  alt=""
+                />
+              </div>
+            </div>
+
+            <div class="row uniformrow col1">
+              <div class="size_wrapper desktop">
+                <img
+                  class="lazy"
+                  data-src="../../assets/uploads/projects/games/gsbp-header.jpg"
+                  alt=""
+                />
+              </div>
+            </div>
+          </div>
+
+          <div id="prev_next">
+            <a
+              class="prev"
+              href="../../capabilities/mixed-reality/index.html"
+              title="MIXED REALITY"
+            >
+              <svg
+                class="arrow"
+                viewBox="0 0 60 100"
+                version="1.1"
+                xmlns="http://www.w3.org/2000/svg"
+                xmlns:xlink="http://www.w3.org/1999/xlink"
+              >
+                <use xlink:href="#icon-arrow" />
+              </svg>
+            </a>
+
+            <a
+              class="next"
+              href="../../capabilities/creative-technology/index.html"
+              title="CREATIVE TECH&shy;NOLOGY"
+            >
+              <svg
+                class="arrow"
+                viewBox="0 0 60 100"
+                version="1.1"
+                xmlns="http://www.w3.org/2000/svg"
+                xmlns:xlink="http://www.w3.org/1999/xlink"
+              >
+                <use xlink:href="#icon-arrow" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      
+    <!-- HOMEPAGE SLOGAN (REPOSITIONED) -->
+    <div class="homepage_slogan" style="position: absolute; bottom: 5vh; left: 5%; width: 90%; display: grid; grid-template-columns: 1.5fr 1fr; align-items: end; gap: 2em; z-index: 1000; pointer-events: none; mix-blend-mode: normal;">
+        <p style="font-family: museo-sans, sans-serif; font-size: clamp(1rem, 1.2vw, 1.4rem); font-weight: 300; line-height: 1.5em; margin: 0; text-transform: uppercase; letter-spacing: 0.1em; text-align: left; color: #fff;">Ingenieros interdisciplinarios han unido sus fuerzas.<br>Vuestros socios en el reciclaje y empacado textil.</p>
+        <div class="signature" style="font-family: 'Prisma', sans-serif; font-size: clamp(3rem, 5vw, 5rem); text-align: right; margin: 0; color: #fff;">INTERLOOMS</div>
+    </div>
+</section>
+    </main>
+        <footer id="footer">
+  <div class="footer_inner">
+    <div class="info">
+      <h1><a href="../../" style="color: inherit; text-decoration: none;">INTERLOOMS</a></h1>
+      <address>
+        <a href="mailto:serkan@interlooms.com">SERKAN@INTERLOOMS.COM</a><br>
+        <a href="https://wa.me/90633623632" target="_blank" rel="noopener">CONTACTA POR WHATSAPP</a>
+        <a class="address" href="https://www.google.com/maps/search/?api=1&query=C/Santa+Rosa+38,+03802+Alcoy,+Comunidad+Valenciana+ESPAÑA" rel="noopener" target="_blank">C/Santa Rosa 38, 03802 Alcoy<br>Comunidad Valenciana ESPAÑA</a>
+        <ul class="social">
+          <li>
+            <a href="https://interlooms.com" target="_blank" rel="noopener" class="web">
+              <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" >
+                <use xlink:href="#icon-web" />
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/interlooms/" target="_blank" rel="noopener" class="linkedin">
+              <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" >
+                <use xlink:href="#icon-linkedin" />
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </address>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="../../">INICIO</a></li>
+        <li>
+          <a href="../../balkan.html">COLABORADORES</a>
+          <ul>
+            <li><a href="../../balkan.html">BALKAN RECYCLING</a></li>
+            <li><a href="../../kavurlar.html">KAVURLAR PRENSA</a></li>
+          </ul>
+        </li>
+        <li><a href="../../work/index.html">TRABAJOS</a></li>
+        <li><a href="../../about/index.html">NOSOTROS</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+        
+    <link rel="stylesheet" href="../../css/critical-styles.css">
+    <script>
+        document.addEventListener('DOMContentLoaded', function(event) {
+            document.body.classList.add('cssloaded');
+        });
+    </script>
+    <link rel="stylesheet" href="../../css/styles.css">
+    <script type="module" src="../../js/main.js"></script>
+</body>
+</html>
