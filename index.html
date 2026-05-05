@@ -63,159 +63,52 @@
         <link rel="stylesheet" href="https://use.typekit.net/lad8zyj.css">
 
         <style>
-            @font-face {
-                font-family: "Prisma";
-                src: url("./assets/fonts/Prisma.woff2") format("woff2");
-            }
-
-            body {
-                opacity: 0;
-                background-color: transparent;
-            }
-            body.menuOpen #shell {
-                opacity: 0 !important;
-                transition: opacity 0.3s ease-in-out;
-            }
-
-            
             .homepage_slogan {
-                position: absolute;
-                bottom: 4vh;
-                left: 50%;
-                transform: translateX(-50%) translateY(0);
-                width: 90%;
-                max-width: 1200px;
-                display: grid;
-                grid-template-columns: 1.5fr 1fr;
-                align-items: end;
-                gap: 2em;
-                z-index: 1000;
-                pointer-events: none;
-                opacity: 0;
-                transition: opacity 1.5s 2s, transform 1.5s 2s;
+                position: fixed !important;
+                bottom: 5vh !important;
+                left: 50% !important;
+                transform: translateX(-50%) !important;
+                width: 90% !important;
+                max-width: 1200px !important;
+                display: grid !important;
+                grid-template-columns: 1.5fr 1fr !important;
+                align-items: end !important;
+                gap: 2em !important;
+                z-index: 999999 !important;
+                pointer-events: none !important;
+                opacity: 1 !important;
+                color: #ffffff !important;
                 mix-blend-mode: normal !important;
-                color: #fff !important;
+                visibility: visible !important;
             }
-            body.cssloaded .homepage_slogan {
-                opacity: 1;
-            }
-            /* Hide when billboards are open */
-            body.capabilities_billboards_open .homepage_slogan,
-            body.project_billboards_open .homepage_slogan,
-            body.menuOpen .homepage_slogan {
-                display: none !important;
-            }
-    
-            body.cssloaded 
-            .homepage_slogan {
-                position: absolute;
-                bottom: 4vh;
-                left: 50%;
-                transform: translateX(-50%) translateY(0);
-                width: 90%;
-                max-width: 1200px;
-                display: grid;
-                grid-template-columns: 1.5fr 1fr;
-                align-items: end;
-                gap: 2em;
-                z-index: 1000;
-                pointer-events: none;
-                opacity: 0;
-                transition: opacity 1.5s 2s, transform 1.5s 2s;
-                mix-blend-mode: normal !important;
-                color: #fff !important;
-            }
-            body.cssloaded .homepage_slogan {
-                opacity: 1;
-            }
-            /* Hide when billboards are open */
-            body.capabilities_billboards_open .homepage_slogan,
-            body.project_billboards_open .homepage_slogan,
-            body.menuOpen .homepage_slogan {
-                display: none !important;
-            }
-    
-            body.capabilities_billboards_open .homepage_slogan,
-            body.project_billboards_open .homepage_slogan,
-            body.menuOpen 
-            .homepage_slogan {
-                position: absolute;
-                bottom: 4vh;
-                left: 50%;
-                transform: translateX(-50%) translateY(0);
-                width: 90%;
-                max-width: 1200px;
-                display: grid;
-                grid-template-columns: 1.5fr 1fr;
-                align-items: end;
-                gap: 2em;
-                z-index: 1000;
-                pointer-events: none;
-                opacity: 0;
-                transition: opacity 1.5s 2s, transform 1.5s 2s;
-                mix-blend-mode: normal !important;
-                color: #fff !important;
-            }
-            body.cssloaded .homepage_slogan {
-                opacity: 1;
-            }
-            /* Hide when billboards are open */
-            body.capabilities_billboards_open .homepage_slogan,
-            body.project_billboards_open .homepage_slogan,
-            body.menuOpen .homepage_slogan {
-                display: none !important;
-            }
-    
-
             .homepage_slogan p {
-                font-family: museo-sans, "Helvetica Neue", Helvetica, sans-serif;
-                font-size: clamp(1rem, 1.2vw, 1.4rem);
-                font-weight: 300;
-                line-height: 1.5em;
-                margin: 0;
-                text-transform: uppercase;
-                letter-spacing: 0.1em;
-                text-align: left;
+                font-family: museo-sans, sans-serif !important;
+                font-size: clamp(1rem, 1.2vw, 1.4rem) !important;
+                font-weight: 300 !important;
+                line-height: 1.5em !important;
+                margin: 0 !important;
+                text-transform: uppercase !important;
+                letter-spacing: 0.1em !important;
+                text-align: left !important;
+                color: #ffffff !important;
+                opacity: 1 !important;
+                visibility: visible !important;
             }
             .homepage_slogan .signature {
-                font-family: "Prisma", sans-serif;
-                font-size: clamp(3rem, 5vw, 5rem);
-                text-align: right;
-                margin: 0;
+                font-family: "Prisma", sans-serif !important;
+                font-size: clamp(3rem, 5vw, 5rem) !important;
+                text-align: right !important;
+                margin: 0 !important;
+                color: #ffffff !important;
+                opacity: 1 !important;
+                visibility: visible !important;
             }
-
             @media (max-width: 768px) {
-                
-            .homepage_slogan {
-                position: absolute;
-                bottom: 4vh;
-                left: 50%;
-                transform: translateX(-50%) translateY(0);
-                width: 90%;
-                max-width: 1200px;
-                display: grid;
-                grid-template-columns: 1.5fr 1fr;
-                align-items: end;
-                gap: 2em;
-                z-index: 1000;
-                pointer-events: none;
-                opacity: 0;
-                transition: opacity 1.5s 2s, transform 1.5s 2s;
-                mix-blend-mode: normal !important;
-                color: #fff !important;
-            }
-            body.cssloaded .homepage_slogan {
-                opacity: 1;
-            }
-            /* Hide when billboards are open */
-            body.capabilities_billboards_open .homepage_slogan,
-            body.project_billboards_open .homepage_slogan,
-            body.menuOpen .homepage_slogan {
-                display: none !important;
-            }
-    
+                .homepage_slogan {
+                    grid-template-columns: 1fr !important;
+                }
                 .homepage_slogan p, .homepage_slogan .signature {
-                    text-align: center;
+                    text-align: center !important;
                 }
             }
     </style>
