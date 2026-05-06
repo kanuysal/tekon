@@ -43155,6 +43155,7 @@ class E2 extends fo {
           (this.elements.sectionWrapper = t),
           document.querySelector("main").appendChild(t),
           window.location.pathname === "/work/" &&
+            this.elements.sectionWrapper.querySelector(".project_list") &&
             this.elements.sectionWrapper
               .querySelector(".project_list")
               .addEventListener("click", (n) => {
