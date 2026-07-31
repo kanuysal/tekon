@@ -1,0 +1,54 @@
+---
+import ProductLayout from '../../layouts/ProductLayout.astro';
+
+const subProducts = [
+  {
+    name: "J Tipi Kompanzasyon Kablosu",
+    description: "Demir-Konstantan (Fe-CuNi / J tipi) termokupl sinyallerinin hassas iletimi için özel kompanzasyon kablosu. −40°C ile +120°C arası çalışma sıcaklığı. IEC 584-3 standardına uygun renk kodlaması.",
+    imageUrl: "/assets/products/comp-cable.png",
+    detailImages: [
+      { src: "/assets/products/comp-cable.png", alt: "J Tipi Kompanzasyon Kablosu" }
+    ],
+    specs: ["Fe-CuNi (J Tip)", "IEC 584-3 Standardı", "Silikon / Cam Elyaf", "−40°C / +120°C"]
+  },
+  {
+    name: "K Tipi Kompanzasyon Kablosu",
+    description: "Nikrosil-Nisil (NiCr-Ni / K tipi) termokupl için. Endüstride en yaygın kullanılan kompanzasyon kablosudur. Çelik örgü zırh ve ekranlama seçenekleri ile elektromanyetik parazitlere karşı koruma sağlar.",
+    imageUrl: "/assets/products/comp-cable.png",
+    detailImages: [
+      { src: "/assets/products/comp-cable.png", alt: "K Tipi Kompanzasyon Kablosu" }
+    ],
+    specs: ["NiCr-Ni (K Tip)", "Zırhlı / Ekranlı", "Çift Çekirdekli", "Yüksek Esneklik"]
+  },
+  {
+    name: "T Tipi Kompanzasyon Kablosu",
+    description: "Bakır-Konstantan (Cu-CuNi / T tipi) termokupllar için kriyojenik ve düşük sıcaklık proseslerinde yüksek kararlılık sunan kompanzasyon kablosu.",
+    imageUrl: "/assets/products/comp-cable.png",
+    detailImages: [
+      { src: "/assets/products/comp-cable.png", alt: "T Tipi Kompanzasyon Kablosu" }
+    ],
+    specs: ["Cu-CuNi (T Tip)", "Kriyojenik Uyumlu", "Teflon / PVC Yalıtım", "Düşük Tolerans"]
+  },
+  {
+    name: "N, R, S, B Tipi Kompanzasyon Kabloları",
+    description: "Yüksek sıcaklık uygulamalarında kullanılan platin ve rodyum bazlı değerli metal termokupllar için özel olarak üretilen yüksek saflıkta kompanzasyon ve uzatma kabloları.",
+    imageUrl: "/assets/products/comp-cable.png",
+    detailImages: [
+      { src: "/assets/products/comp-cable.png", alt: "N, R, S, B Tipi Kablolar" }
+    ],
+    specs: ["PtRh-Pt (R, S, B)", "N-Tip NiCrSi-NiSi", "Çelik Zırhlı", "1600°C Proses Uyumu"]
+  }
+];
+---
+
+<ProductLayout
+  title="Termokupl Kompanzasyon Kabloları"
+  description="J, K, T, N, R, S ve B tipi termokupllar için IEC 584-3 standardına uygun kompanzasyon kabloları. Endüstriyel ortamlara dayanıklı yalıtım seçenekleri ve çeşitli kesit alternatifleri."
+  prevLink="/urunler/rezistans-termometre-cesitleri"
+  prevTitle="Rezistans Termometre Çeşitleri"
+  nextLink="/urunler/sicaklik-transmitterleri"
+  nextTitle="Sıcaklık Transmitterleri"
+  waMessage="Merhaba TEKON yetkilisi, Termokupl Kompanzasyon Kabloları ürünleriniz hakkında bilgi almak istiyorum, katalog iletmeniz mümkün müdür?"
+  subProducts={subProducts}
+  heroImageUrl="/assets/products/comp-cable.png"
+/>

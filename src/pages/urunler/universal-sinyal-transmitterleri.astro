@@ -1,0 +1,45 @@
+---
+import ProductLayout from '../../layouts/ProductLayout.astro';
+
+const subProducts = [
+  {
+    name: "Üniversal Sinyal Dönüştürücü — mV / V / mA / RTD / TC",
+    description: "Tek bir cihaz ile tüm standart proses sinyallerini 4-20 mA veya 0-10 V çıkışa dönüştürür. Giriş tipleri: mV, V, mA, potansiyometre, RTD (PT100/PT500/PT1000), termokupl (J, K, T, N). DIN ray montaj.",
+    imageUrl: "/assets/products/signal-transmitter.png",
+    detailImages: [
+      { src: "/assets/products/signal-transmitter.png", alt: "Üniversal Sinyal Dönüştürücü" }
+    ],
+    specs: ["Evrensel Girişli", "4-20 mA / 0-10 V", "Galvanik İzolasyon", "DIN Ray Tipi"]
+  },
+  {
+    name: "Frekans / Darbe Sinyal Dönüştürücü",
+    description: "Frekans veya darbe sinyalini standart 4-20 mA veya 0-10 V analog sinyale dönüştürür. Akış ölçerler ve hız sensörleriyle uyumlu. 0-10 kHz giriş aralığı.",
+    imageUrl: "/assets/products/signal-transmitter.png",
+    detailImages: [
+      { src: "/assets/products/signal-transmitter.png", alt: "Frekans / Darbe Sinyal Dönüştürücü" }
+    ],
+    specs: ["0-10 kHz Giriş", "NPN / PNP / Namur", "Programlanabilir Ölçek", "Hızlı Yanıt"]
+  },
+  {
+    name: "Sinyal İzolatör / Çoklayıcı",
+    description: "Proses sinyallerini elektriksel olarak izole eder ve tek kaynaktan birden fazla kontrolcüye dağıtır. 4-20 mA giriş, çift 4-20 mA çıkış. Galvanik izolasyon, toprak döngüsü sorunlarını önler.",
+    imageUrl: "/assets/products/signal-transmitter.png",
+    detailImages: [
+      { src: "/assets/products/signal-transmitter.png", alt: "Sinyal İzolatör / Çoklayıcı" }
+    ],
+    specs: ["3-Yönlü İzolasyon", "1 Giriş / 2 Çıkış", "1.5 kVAC İzolasyon", "Düşük Güç Tüketimi"]
+  }
+];
+---
+
+<ProductLayout
+  title="Üniversal Sinyal Transmitterleri"
+  description="mV, V, mA, RTD, termokupl, frekans ve darbe sinyallerini standart analog sinyallere dönüştüren programlanabilir üniversal transmitterler. Tüm endüstriyel otomasyon sistemleriyle uyumlu."
+  prevLink="/urunler/seviye-transmitterleri"
+  prevTitle="Seviye Transmitterleri"
+  nextLink="/urunler/bagil-nem-sicaklik-kontrol-cihazlari"
+  nextTitle="Bağıl Nem ve Sıcaklık Kontrol Cihazları"
+  waMessage="Merhaba TEKON yetkilisi, Üniversal Sinyal Transmitteri ürünleriniz hakkında bilgi almak istiyorum, katalog iletmeniz mümkün müdür?"
+  subProducts={subProducts}
+  heroImageUrl="/assets/products/signal-transmitter.png"
+/>

@@ -1,0 +1,288 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// Corporate items data with distinct high resolution tech images
+const kurumsalItems = [
+  { title: "Biz Kimiz", href: "/kurumsal/biz-kimiz", img: "/assets/products/biz-kimiz.png" },
+  { title: "Hedeflerimiz", href: "/kurumsal/hedeflerimiz", img: "/assets/products/level-transmitter.png" },
+  { title: "Amacımız", href: "/kurumsal/amacimiz", img: "/assets/products/signal-transmitter.png" },
+  { title: "İlkelerimiz", href: "/kurumsal/ilkelerimiz", img: "/assets/products/serial-adapter.png" },
+  { title: "Ar-Ge & Mühendislik", href: "/kurumsal/arge", img: "/assets/products/pid-controller.png" },
+  { title: "Bize Ulaşın", href: "/kurumsal/iletisim", img: "/assets/products/humidity-sensor.png" }
+];
+
+// Product categories with high resolution local images
+const urunItems = [
+  {
+    title: "Termokupl Çeşitleri",
+    href: "/urunler/termokupl-cesitleri",
+    code: "TC",
+    img: "/assets/products/thermocouple-types.png"
+  },
+  {
+    title: "Rezistans Termometre Çeşitleri",
+    href: "/urunler/rezistans-termometre-cesitleri",
+    code: "RT",
+    img: "/assets/products/resistance-thermometer.png"
+  },
+  {
+    title: "Termokupl Kompanzasyon Kabloları",
+    href: "/urunler/termokupl-kompanzasyon-kablolari",
+    code: "KK",
+    img: "/assets/products/comp-cable.png"
+  },
+  {
+    title: "Sıcaklık Transmitterleri",
+    href: "/urunler/sicaklik-transmitterleri",
+    code: "ST",
+    img: "/assets/products/temperature-transmitter.png"
+  },
+  {
+    title: "Seviye Transmitterleri",
+    href: "/urunler/seviye-transmitterleri",
+    code: "SV",
+    img: "/assets/products/level-transmitter.png"
+  },
+  {
+    title: "Üniversal Sinyal Transmitterleri",
+    href: "/urunler/universal-sinyal-transmitterleri",
+    code: "UT",
+    img: "/assets/products/signal-transmitter.png"
+  },
+  {
+    title: "Bağıl Nem ve Sıcaklık Kontrol Cihazları",
+    href: "/urunler/bagil-nem-sicaklik-kontrol-cihazlari",
+    code: "NK",
+    img: "/assets/products/humidity-sensor.png"
+  },
+  {
+    title: "Bağıl Nem ve Sıcaklık Transmitterleri",
+    href: "/urunler/bagil-nem-sicaklik-transmitterleri",
+    code: "NT",
+    img: "/assets/products/humidity-sensor.png"
+  },
+  {
+    title: "Zamanlamalı Sıcaklık Kontrol Cihazları",
+    href: "/urunler/zamanlamali-sicaklik-kontrol-cihazlari",
+    code: "ZK",
+    img: "/assets/products/pid-controller.png"
+  },
+  {
+    title: "Gelişmiş Proses Kontrol Cihazları",
+    href: "/urunler/gelismis-proses-kontrol-cihazlari",
+    code: "PK",
+    img: "/assets/products/advanced-process-controller.png"
+  },
+  {
+    title: "Gelişmiş Adım Kontrol Cihazları",
+    href: "/urunler/gelismis-adim-kontrol-cihazlari",
+    code: "AK",
+    img: "/assets/products/advanced-step-controller.png"
+  },
+  {
+    title: "Seri İletişim Adaptörleri",
+    href: "/urunler/seri-iletisim-adaptorleri",
+    code: "SA",
+    img: "/assets/products/serial-adapter.png"
+  }
+];
+---
+
+<Layout section="home">
+  <section id="home">
+    <div class="options">
+      <!-- Left Option: KURUMSAL -->
+      <div class="landing_option" id="what_we_do">
+        <h1 class="outline_head">KURUMSAL</h1>
+        <button class="option_button rounded_button">
+          <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+            <use xlink:href="#icon-arrow" />
+          </svg>
+          TEKON
+        </button>
+
+        <ul class="billboards" id="capabilities_billboards">
+          {kurumsalItems.map(item => (
+            <li>
+              <a data-project="balkan-X" href={item.href}>
+                <div class="thumb_wrapper">
+                  <svg class="thumb_circle" version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="50" fill="transparent" stroke="currentColor" stroke-width="2"/>
+                  </svg>
+                  <div class="size_wrapper">
+                    <img
+                      class="lazy billboard-product-img"
+                      src={item.img}
+                      alt={item.title}
+                      loading="lazy"
+                    />
+                  </div>
+                </div>
+                <p class="title">{item.title}</p>
+                <svg class="dotted_line" version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 100">
+                  <line x1="5" y1="0" x2="5" y2="100" stroke-dasharray="2, 5" stroke="currentColor"/>
+                </svg> 
+                <div class="plus">
+                  <svg version="1.1" xmlns="http://www.w3.org/2000/svg">
+                    <use xlink:href="#icon-plus" />
+                  </svg> 
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      
+      <div id="logo_wrapper">
+        <svg id="icon-oblio" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-500 -500 1100 1100">
+          <circle cx="50" cy="50" r="21.14"/>
+          <circle cx="50" cy="50" r="24.98"/>
+          <circle cx="50" cy="50" r="28.81"/>
+          <circle cx="50" cy="50" r="32.65"/>
+          <circle cx="50" cy="50" r="36.49"/>
+          <circle cx="50" cy="50" r="40.33"/>
+          <circle cx="50" cy="50" r="44.16"/>
+          <circle cx="50" cy="50" r="48"/>
+        </svg>
+      </div>
+
+      <!-- Right Option: ÜRÜNLER -->
+      <div class="landing_option" id="what_weve_done">
+        <h1 class="outline_head">ÜRÜNLER</h1>
+        <button class="option_button rounded_button">
+          KEŞFEDİN
+          <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+            <use xlink:href="#icon-arrow" />
+          </svg>
+        </button>
+
+        <ul class="billboards" id="project_billboards">
+          {urunItems.map(item => (
+            <li>
+              <a data-project="kavurlar-X" href={item.href}>
+                <div class="thumb_wrapper">
+                  <svg class="thumb_circle" version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="50" fill="transparent" stroke="currentColor" stroke-width="2"/>
+                  </svg>
+                  <div class="size_wrapper">
+                    <img
+                      class="lazy billboard-product-img"
+                      src={item.img}
+                      alt={item.title}
+                      loading="lazy"
+                    />
+                  </div>
+                </div>
+                <p class="title">{item.title}</p>
+                <svg class="dotted_line" version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 100">
+                  <line x1="5" y1="0" x2="5" y2="100" stroke-dasharray="2, 5" stroke="currentColor"/>
+                </svg> 
+                <div class="plus">
+                  <svg version="1.1" xmlns="http://www.w3.org/2000/svg">
+                    <use xlink:href="#icon-plus" />
+                  </svg> 
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="inner_titles">
+      <p id="what_we_do_inner" class="inner_title">KURUMSAL</p>
+      <p id="what_weve_done_inner" class="inner_title">ÜRÜNLER</p>
+      <button class="exit_button rounded_button">
+        <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+          <use xlink:href="#icon-arrow" />
+        </svg>
+        GERİ
+      </button>
+    </div>
+  </section>
+
+  <!-- Rebranded slogan container (Aligned with left hamburger menu) -->
+  <div class="homepage_slogan">
+    <p>Endüstriyel ölçüm ve kontrol sistemlerinde yüksek teknoloji.<br>2009'dan beri mühendislik düzeyinde tecrübe ve Ar-Ge.</p>
+  </div>
+</Layout>
+
+<style>
+  /* ====================================================
+     Billboard circular orbit nodes — override size_wrapper
+     to show actual product images, not the blue overlay
+     ==================================================== */
+
+  /* Inside the billboard thumb_wrapper, reset size_wrapper completely */
+  .thumb_wrapper .size_wrapper {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    padding-bottom: 0 !important;
+    border-radius: 50% !important;
+    overflow: hidden !important;
+    display: block !important;
+    background: rgba(5, 12, 25, 0.85) !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Hide the blue sweep overlay inside billboard circles */
+  .thumb_wrapper .size_wrapper::after {
+    display: none !important;
+  }
+
+  /* Product image fills the circle */
+  .billboard-product-img {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    border-radius: 50% !important;
+    display: block !important;
+    transform: none !important;
+    filter: brightness(1.05) contrast(1.08) saturate(1.1) !important;
+  }
+
+
+  /* Homepage slogan aligned with hamburger menu left edge */
+  .homepage_slogan {
+    position: fixed;
+    bottom: 2.5em;
+    left: 1em;
+    z-index: 90;
+    pointer-events: none;
+    max-width: 520px;
+  }
+
+  .homepage_slogan p {
+    font-size: 1.5rem;
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.88);
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: 0.01em;
+  }
+
+  @media (max-width: 768px) {
+    .homepage_slogan {
+      left: 1.5em;
+      bottom: 1.5em;
+    }
+  }
+</style>
+
+<script>
+  // Show TEKON and KEŞFEDİN buttons 6 seconds after page load
+  // so they never appear during the opening 3D animation
+  setTimeout(function() {
+    var home = document.getElementById('home');
+    if (home) {
+      home.classList.add('buttons-ready');
+    }
+  }, 6000);
+</script>

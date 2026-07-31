@@ -1,0 +1,86 @@
+---
+const pathname = new URL(Astro.request.url).pathname;
+---
+
+<header id="mainHeader">
+  <button class="open_button" aria-label="Open Menu">
+    <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100">
+      <line x1="0" y1="23.76" x2="100" y2="23.76"/>
+      <line x1="0" y1="50.5" x2="100" y2="50.5"/>
+      <line x1="0" y1="77.24" x2="100" y2="77.24"/>
+    </svg>
+  </button>
+  
+  <button class="close_button" aria-label="Close Menu">
+    <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+      <use xlink:href="#icon-close" />
+    </svg>
+  </button>
+  
+  <a id="reel_link" href="https://wa.me/908508886175" target="_blank" rel="noopener">
+    <span>DESTEK</span>
+    <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+      <use xlink:href="#icon-play" />
+    </svg>
+  </a>
+  
+  <nav>
+    <h1>
+      <a href="/" style="display: flex; align-items: center; text-decoration: none; color: inherit;">
+        <img src="/assets/tekon-logo.svg" alt="TEKON Logo" style="height: 40px; margin-right: 10px; filter: invert(1);" />
+      </a>
+    </h1>
+    
+    <ul>
+      <li><a class={pathname === "/" ? "selected" : ""} href="/">ANASAYFA</a></li>
+      
+      <li>
+        <a href="/kurumsal/biz-kimiz" class={`capabilities_link ${pathname.startsWith("/kurumsal/") ? "selected" : ""}`}>KURUMSAL</a>
+        <ul>
+          <li><a class={pathname === "/kurumsal/biz-kimiz" ? "selected" : ""} href="/kurumsal/biz-kimiz">BİZ KİMİZ</a></li>
+          <li><a class={pathname === "/kurumsal/hedeflerimiz" ? "selected" : ""} href="/kurumsal/hedeflerimiz">HEDEFLERİMİZ</a></li>
+          <li><a class={pathname === "/kurumsal/amacimiz" ? "selected" : ""} href="/kurumsal/amacimiz">AMACIMIZ</a></li>
+          <li><a class={pathname === "/kurumsal/ilkelerimiz" ? "selected" : ""} href="/kurumsal/ilkelerimiz">İLKELERİMİZ</a></li>
+          <li><a class={pathname === "/kurumsal/arge" ? "selected" : ""} href="/kurumsal/arge">AR-GE & MÜHENDİSLİK</a></li>
+          <li><a class={pathname === "/kurumsal/iletisim" ? "selected" : ""} href="/kurumsal/iletisim">BİZE ULAŞIN</a></li>
+        </ul>
+      </li>
+      
+      <li>
+        <a href="/urunler/termokupl-cesitleri" class={`capabilities_link ${pathname.startsWith("/urunler/") ? "selected" : ""}`}>ÜRÜNLER</a>
+        <ul style="max-height: 50vh; overflow-y: auto;">
+          <li><a href="/urunler/termokupl-cesitleri">Termokupl Çeşitleri</a></li>
+          <li><a href="/urunler/rezistans-termometre-cesitleri">Rezistans Termometre Çeşitleri</a></li>
+          <li><a href="/urunler/termokupl-kompanzasyon-kablolari">Termokupl Kompanzasyon Kabloları</a></li>
+          <li><a href="/urunler/sicaklik-transmitterleri">Sıcaklık Transmitterleri</a></li>
+          <li><a href="/urunler/seviye-transmitterleri">Seviye Transmitterleri</a></li>
+          <li><a href="/urunler/universal-sinyal-transmitterleri">Üniversal Sinyal Transmitterleri</a></li>
+          <li><a href="/urunler/bagil-nem-sicaklik-kontrol-cihazlari">Bağıl Nem ve Sıcaklık Kontrol Cihazları</a></li>
+          <li><a href="/urunler/bagil-nem-sicaklik-transmitterleri">Bağıl Nem ve Sıcaklık Transmitterleri</a></li>
+          <li><a href="/urunler/zamanlamali-sicaklik-kontrol-cihazlari">Zamanlamalı Sıcaklık Kontrol Cihazları</a></li>
+          <li><a href="/urunler/gelismis-proses-kontrol-cihazlari">Gelişmiş Proses Kontrol Cihazları</a></li>
+          <li><a href="/urunler/gelismis-adim-kontrol-cihazlari">Gelişmiş Adım Kontrol Cihazları</a></li>
+          <li><a href="/urunler/seri-iletisim-adaptorleri">Seri İletişim Adaptörleri</a></li>
+        </ul>
+      </li>
+    </ul>
+    
+    <address>
+      <a href="mailto:info@tekon.com.tr">INFO@TEKON.COM.TR</a><br>
+      <a href="tel:+902244536177">TEL: +90 224 453 61 77</a><br>
+      <a href="tel:+902244536188">FAX: +90 224 453 61 88</a><br>
+      <a class="address" href="https://www.google.com/maps/search/?api=1&query=Ucevler+Mah.+Ahiska+Cad.+No:141/C+Nilufer+Bursa+Turkey" rel="noopener" target="_blank">
+        Üçevler Mah. Ahıska Cad. No:141/C<br>NİLÜFER / BURSA / TURKEY
+      </a>
+      <ul class="social">
+        <li>
+          <a href="https://tekon.com.tr" target="_blank" rel="noopener" class="web">
+            <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+              <use xlink:href="#icon-web" />
+            </svg>
+          </a>
+        </li>
+      </ul>
+    </address>
+  </nav>
+</header>

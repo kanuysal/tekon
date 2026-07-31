@@ -1,0 +1,987 @@
+---
+import Layout from './Layout.astro';
+
+interface ProductImage {
+  src: string;
+  alt?: string;
+}
+
+interface SubProduct {
+  name: string;
+  description: string;
+  /** Thumb shown on card */
+  imageUrl?: string;
+  /** Extra detail images shown in lightbox gallery */
+  detailImages?: ProductImage[];
+  /** Optional spec lines e.g. ["PT100 / PT500 / PT1000", "IP67"] */
+  specs?: string[];
+}
+
+interface Props {
+  title: string;
+  description?: string;
+  section?: string;
+  prevLink?: string;
+  prevTitle?: string;
+  nextLink?: string;
+  nextTitle?: string;
+  waMessage: string;
+  subProducts?: SubProduct[];
+  heroImageUrl?: string;
+}
+
+const {
+  title,
+  description = '',
+  section = 'capabilities',
+  prevLink,
+  prevTitle,
+  nextLink,
+  nextTitle,
+  waMessage,
+  subProducts = [],
+  heroImageUrl,
+} = Astro.props;
+
+const WA_NUMBER = '908508886175';
+const waEncoded = encodeURIComponent(waMessage);
+const waLink = `https://wa.me/${WA_NUMBER}?text=${waEncoded}`;
+
+// Serialize subProducts so JS can access them
+const subProductsJSON = JSON.stringify(subProducts);
+---
+
+<Layout title={`${title} - TEKON`} description={description} section={section}>
+  <section id={section}>
+    <div class="section_inner">
+
+      <!-- HEADER MODULE -->
+      <div class="module text_module header_module no_client">
+        <h1 class="outline_head">{title}</h1>
+        {description && (
+          <p class="product-lead">{description}</p>
+        )}
+        <svg class="arrow small-arrow" viewBox="0 0 60 100">
+          <use xlink:href="#icon-arrow" />
+        </svg>
+      </div>
+
+      <!-- PREMIUM SUB PRODUCTS GRID -->
+      {subProducts.length > 0 && (
+        <div class="module product-cards-module">
+          <div class="product-cards-grid">
+            {subProducts.map((p, i) => (
+              <article class="pcard" data-index={i}>
+                <!-- Metallic image zone -->
+                <div class="pcard-img-zone">
+                  {p.imageUrl ? (
+                    <img
+                      class="pcard-img"
+                      src={p.imageUrl}
+                      alt={p.name}
+                      loading="lazy"
+                      onerror="this.closest('.pcard-img-zone').classList.add('no-img')"
+                    />
+                  ) : (
+                    <div class="pcard-no-img">
+                      <span>{p.name.slice(0,2).toUpperCase()}</span>
+                    </div>
+                  )}
+                  <!-- Metallic edge overlay -->
+                  <div class="pcard-metal-edge" />
+                  <!-- Click to open lightbox -->
+                  <button
+                    class="pcard-detail-btn"
+                    data-product-index={i}
+                    aria-label={`${p.name} detaylarını görüntüle`}
+                  >
+                    <span class="pcard-detail-icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        <line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/>
+                      </svg>
+                    </span>
+                    <span>Detaylı İncele</span>
+                  </button>
+                </div>
+
+                <!-- Content zone -->
+                <div class="pcard-body">
+                  <!-- Metallic accent line -->
+                  <div class="pcard-accent" />
+                  <h3 class="pcard-title">{p.name}</h3>
+                  <p class="pcard-desc">{p.description}</p>
+
+                  {p.specs && p.specs.length > 0 && (
+                    <ul class="pcard-specs">
+                      {p.specs.map(s => <li>{s}</li>)}
+                    </ul>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <!-- WHATSAPP CATALOG BUTTON -->
+      <div class="catalog-cta-wrapper">
+        <a
+          href={waLink}
+          target="_blank"
+          rel="noopener"
+          class="catalog-cta-btn"
+          id={`wa-btn-${section}`}
+        >
+          <svg viewBox="0 0 32 32" fill="currentColor" class="wa-icon">
+            <path d="M16 0C7.16 0 0 7.16 0 16c0 2.83.74 5.48 2.02 7.79L0 32l8.45-2.01A15.93 15.93 0 0016 32c8.84 0 16-7.16 16-16S24.84 0 16 0zm0 29.33a13.25 13.25 0 01-6.77-1.85l-.49-.29-4.97 1.18 1.24-4.83-.32-.5A13.27 13.27 0 012.67 16C2.67 8.83 8.83 2.67 16 2.67c7.17 0 13.33 6.16 13.33 13.33 0 7.17-6.16 13.33-13.33 13.33zm7.29-9.99c-.4-.2-2.36-1.16-2.73-1.29-.37-.14-.63-.2-.9.2-.26.4-1.02 1.29-1.25 1.56-.23.26-.46.29-.86.1-.4-.2-1.69-.62-3.22-1.98-1.19-1.06-2-2.37-2.23-2.77-.23-.4-.02-.62.17-.82.18-.18.4-.46.6-.69.2-.23.26-.4.4-.66.13-.27.07-.5-.03-.7-.1-.2-.9-2.17-1.23-2.97-.32-.78-.65-.67-.9-.68h-.76c-.27 0-.7.1-1.06.5-.37.4-1.4 1.37-1.4 3.33 0 1.97 1.43 3.87 1.63 4.14.2.26 2.82 4.3 6.83 6.03.95.41 1.7.66 2.28.84.96.31 1.83.26 2.52.16.77-.11 2.36-.97 2.7-1.9.33-.94.33-1.74.23-1.9-.09-.18-.35-.28-.74-.48z"/>
+          </svg>
+          <span>Katalog ve Bilgi Talebi</span>
+        </a>
+        <p class="catalog-cta-note">WhatsApp üzerinden anında iletişime geçin</p>
+      </div>
+
+      <!-- PREV / NEXT NAVIGATION -->
+      {(prevLink || nextLink) && (
+        <nav class="pn-nav" aria-label="Ürün navigasyonu">
+          {prevLink ? (
+            <a class="pn-btn pn-prev" href={prevLink} aria-label={`Önceki: ${prevTitle}`}>
+              <span class="pn-arrow-wrap">
+                <svg class="pn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="15 18 9 12 15 6" />
+                </svg>
+              </span>
+              {prevTitle && (
+                <span class="pn-label pn-label-right">
+                  <span class="pn-hint">Önceki Ürün</span>
+                  <span class="pn-name">{prevTitle}</span>
+                </span>
+              )}
+            </a>
+          ) : <div class="pn-spacer" />}
+
+          <div class="pn-divider" />
+
+          {nextLink ? (
+            <a class="pn-btn pn-next" href={nextLink} aria-label={`Sonraki: ${nextTitle}`}>
+              {nextTitle && (
+                <span class="pn-label pn-label-left">
+                  <span class="pn-hint">Sonraki Ürün</span>
+                  <span class="pn-name">{nextTitle}</span>
+                </span>
+              )}
+              <span class="pn-arrow-wrap">
+                <svg class="pn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+              </span>
+            </a>
+          ) : <div class="pn-spacer" />}
+        </nav>
+      )}
+
+    </div>
+  </section>
+
+  <!-- RICH PRODUCT DETAIL LIGHTBOX -->
+  <div id="tekon-product-lb" class="plb-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="plb-backdrop"></div>
+    <div class="plb-panel">
+      <button class="plb-close" aria-label="Kapat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+
+      <!-- Left: image viewer -->
+      <div class="plb-gallery">
+        <div class="plb-main-img-wrap">
+          <img id="plb-main-img" src="" alt="" />
+          <div class="plb-img-metal-corner tl"></div>
+          <div class="plb-img-metal-corner tr"></div>
+          <div class="plb-img-metal-corner bl"></div>
+          <div class="plb-img-metal-corner br"></div>
+        </div>
+        <div id="plb-thumbs" class="plb-thumbs"></div>
+      </div>
+
+      <!-- Right: info -->
+      <div class="plb-info">
+        <div class="plb-info-accent"></div>
+        <p class="plb-category" id="plb-category">TEKON</p>
+        <h2 class="plb-title" id="plb-title"></h2>
+        <p class="plb-desc" id="plb-desc"></p>
+        <ul class="plb-specs" id="plb-specs"></ul>
+        <a id="plb-wa" href="#" target="_blank" rel="noopener" class="plb-wa-btn">
+          <svg viewBox="0 0 32 32" fill="currentColor">
+            <path d="M16 0C7.16 0 0 7.16 0 16c0 2.83.74 5.48 2.02 7.79L0 32l8.45-2.01A15.93 15.93 0 0016 32c8.84 0 16-7.16 16-16S24.84 0 16 0zm0 29.33a13.25 13.25 0 01-6.77-1.85l-.49-.29-4.97 1.18 1.24-4.83-.32-.5A13.27 13.27 0 012.67 16C2.67 8.83 8.83 2.67 16 2.67c7.17 0 13.33 6.16 13.33 13.33 0 7.17-6.16 13.33-13.33 13.33zm7.29-9.99c-.4-.2-2.36-1.16-2.73-1.29-.37-.14-.63-.2-.9.2-.26.4-1.02 1.29-1.25 1.56-.23.26-.46.29-.86.1-.4-.2-1.69-.62-3.22-1.98-1.19-1.06-2-2.37-2.23-2.77-.23-.4-.02-.62.17-.82.18-.18.4-.46.6-.69.2-.23.26-.4.4-.66.13-.27.07-.5-.03-.7-.1-.2-.9-2.17-1.23-2.97-.32-.78-.65-.67-.9-.68h-.76c-.27 0-.7.1-1.06.5-.37.4-1.4 1.37-1.4 3.33 0 1.97 1.43 3.87 1.63 4.14.2.26 2.82 4.3 6.83 6.03.95.41 1.7.66 2.28.84.96.31 1.83.26 2.52.16.77-.11 2.36-.97 2.7-1.9.33-.94.33-1.74.23-1.9-.09-.18-.35-.28-.74-.48z"/>
+          </svg>
+          Bilgi & Katalog Talebi
+        </a>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  /* ===== ARROW FIX ===== */
+  .small-arrow {
+    max-height: 4rem !important;
+    width: auto;
+  }
+
+  /* ===== PRODUCT LEAD ===== */
+  .product-lead {
+    font-size: 1.2em;
+    color: #c0c0c0;
+    margin: 0.75em 0 0;
+    line-height: 1.7em;
+    max-width: 700px;
+  }
+
+  /* ===== PREMIUM PRODUCT CARDS ===== */
+  .product-cards-module {
+    margin-top: 4em !important;
+    max-width: 100% !important;
+    width: 1100px !important;
+  }
+
+  .product-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5em;
+    margin-top: 1em;
+  }
+
+  /* CARD */
+  .pcard {
+    position: relative;
+    background: linear-gradient(160deg, #111419 0%, #0c0e13 60%, #0a0c10 100%);
+    border: 1px solid rgba(75, 137, 255, 0.18);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: border-color 0.3s, box-shadow 0.3s, transform 0.35s cubic-bezier(0.2,0,0,1);
+    cursor: default;
+  }
+
+  /* Sharp metallic corner clip — top-right */
+  .pcard::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 0; height: 0;
+    border-style: solid;
+    border-width: 0 28px 28px 0;
+    border-color: transparent #4b89ff transparent transparent;
+    opacity: 0.55;
+    transition: opacity 0.3s;
+    z-index: 2;
+  }
+
+  .pcard:hover {
+    border-color: rgba(75, 137, 255, 0.6);
+    box-shadow: 0 0 0 1px rgba(75,137,255,0.18), 0 16px 48px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.04);
+    transform: translateY(-6px);
+  }
+
+  .pcard:hover::before {
+    opacity: 1;
+  }
+
+  /* IMAGE ZONE */
+  .pcard-img-zone {
+    position: relative;
+    height: 210px;
+    background: #070910;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Scanline effect */
+  .pcard-img-zone::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(0,0,0,0) 0px,
+      rgba(0,0,0,0) 3px,
+      rgba(0,0,0,0.12) 3px,
+      rgba(0,0,0,0.12) 4px
+    );
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .pcard-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 1.5em;
+    filter: brightness(0.92) contrast(1.05);
+    transition: transform 0.5s cubic-bezier(0.2,0,0,1), filter 0.4s;
+  }
+
+  .pcard:hover .pcard-img {
+    transform: scale(1.06);
+    filter: brightness(1.05) contrast(1.1) drop-shadow(0 0 16px rgba(75,137,255,0.3));
+  }
+
+  .pcard-no-img {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3em;
+    font-weight: 900;
+    color: rgba(75,137,255,0.3);
+    letter-spacing: 0.05em;
+  }
+
+  /* Metallic bottom edge on image */
+  .pcard-metal-edge {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(75,137,255,0.5) 30%,
+      rgba(120,170,255,0.9) 50%,
+      rgba(75,137,255,0.5) 70%,
+      transparent 100%
+    );
+    z-index: 2;
+    transition: opacity 0.3s;
+    opacity: 0.4;
+  }
+
+  .pcard:hover .pcard-metal-edge {
+    opacity: 1;
+  }
+
+  /* Detail button overlay */
+  .pcard-detail-btn {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    background: rgba(5, 10, 25, 0.82);
+    border: none;
+    cursor: pointer;
+    color: #fff;
+    font-size: 0.8em;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0;
+    transition: opacity 0.3s;
+    z-index: 3;
+    backdrop-filter: blur(4px);
+  }
+
+  .pcard:hover .pcard-detail-btn {
+    opacity: 1;
+  }
+
+  .pcard-detail-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.8em;
+    height: 2.8em;
+    border: 1.5px solid rgba(75,137,255,0.7);
+    border-radius: 50%;
+    color: #4b89ff;
+  }
+
+  .pcard-detail-icon svg {
+    width: 1.2em;
+    height: 1.2em;
+  }
+
+  /* CARD BODY */
+  .pcard-body {
+    padding: 1.25em 1.5em 1.75em;
+    position: relative;
+  }
+
+  /* Metallic accent line */
+  .pcard-accent {
+    position: absolute;
+    top: 0; left: 1.5em; right: 1.5em;
+    height: 1px;
+    background: linear-gradient(90deg,
+      transparent,
+      rgba(75,137,255,0.25) 30%,
+      rgba(75,137,255,0.25) 70%,
+      transparent
+    );
+  }
+
+  .pcard-title {
+    font-size: 1em;
+    font-weight: 900;
+    color: #eaeaea;
+    margin: 0.5em 0 0.6em;
+    line-height: 1.35;
+    letter-spacing: 0.02em;
+  }
+
+  .pcard-desc {
+    font-size: 0.85em;
+    color: #888;
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  .pcard-specs {
+    list-style: none;
+    margin: 0.9em 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4em;
+  }
+
+  .pcard-specs li {
+    font-size: 0.72em;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #4b89ff;
+    background: rgba(75,137,255,0.1);
+    border: 1px solid rgba(75,137,255,0.25);
+    padding: 0.25em 0.7em;
+    border-radius: 2px;
+  }
+
+  /* ===== WHATSAPP CATALOG BUTTON ===== */
+  .catalog-cta-wrapper {
+    margin: 5em auto 2em;
+    text-align: center;
+    max-width: 600px;
+  }
+
+  .catalog-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75em;
+    padding: 1em 2.5em;
+    background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+    color: #fff;
+    font-size: 1.1em;
+    font-weight: 900;
+    text-decoration: none;
+    border-radius: 50px;
+    transition: transform 0.2s, box-shadow 0.3s;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.35);
+  }
+
+  .catalog-cta-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(37,211,102,0.5);
+    color: #fff;
+  }
+
+  .wa-icon { width: 1.4em; height: 1.4em; flex-shrink: 0; }
+
+  .catalog-cta-note {
+    font-size: 0.85em;
+    color: #666;
+    margin-top: 0.75em;
+  }
+
+  /* ===== PREV / NEXT NAV ===== */
+  .pn-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    margin: 5em auto 7em;
+    max-width: 1100px;
+    width: 90%;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 0;
+    gap: 0;
+  }
+
+  .pn-spacer { flex: 1; }
+
+  .pn-divider {
+    width: 1px;
+    background: rgba(255,255,255,0.08);
+    margin: 0;
+    flex-shrink: 0;
+  }
+
+  .pn-btn {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex: 1;
+    text-decoration: none;
+    color: inherit;
+    padding: 2.5em 2em;
+    transition: background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pn-prev { justify-content: flex-start; }
+  .pn-next { justify-content: flex-end; }
+
+  .pn-btn:hover { background: rgba(75,137,255,0.05); }
+
+  .pn-arrow-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.2em;
+    height: 3.2em;
+    border-radius: 50%;
+    border: 1.5px solid rgba(75,137,255,0.35);
+    color: #4b89ff;
+    flex-shrink: 0;
+    transition: border-color 0.3s, background 0.3s, transform 0.3s;
+  }
+
+  .pn-btn:hover .pn-arrow-wrap {
+    border-color: #4b89ff;
+    background: rgba(75,137,255,0.12);
+  }
+
+  .pn-prev:hover .pn-arrow-wrap { transform: translateX(-4px); }
+  .pn-next:hover .pn-arrow-wrap { transform: translateX(4px); }
+
+  .pn-arrow { width: 1.3em; height: 1.3em; }
+
+  .pn-label {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    max-width: 0;
+    opacity: 0;
+    transition: max-width 0.4s cubic-bezier(0.4,0,0.2,1), opacity 0.3s ease, margin 0.4s cubic-bezier(0.4,0,0.2,1);
+    white-space: nowrap;
+  }
+
+  .pn-label-right { margin-left: 0; align-items: flex-start; }
+  .pn-label-left  { margin-right: 0; align-items: flex-end; }
+
+  .pn-btn:hover .pn-label { max-width: 280px; opacity: 1; }
+  .pn-prev:hover .pn-label-right { margin-left: 1em; }
+  .pn-next:hover .pn-label-left  { margin-right: 1em; }
+
+  .pn-hint {
+    font-size: 0.7em;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #4b89ff;
+    opacity: 0.7;
+    line-height: 1.2;
+  }
+
+  .pn-name {
+    font-size: 0.95em;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.4;
+    margin-top: 0.2em;
+  }
+
+  .section_inner { overflow-x: hidden; }
+
+  /* ===== PRODUCT DETAIL LIGHTBOX ===== */
+  .plb-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .plb-overlay.open {
+    display: flex;
+  }
+
+  .plb-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.88);
+    backdrop-filter: blur(6px);
+  }
+
+  .plb-panel {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    width: min(1000px, 95vw);
+    max-height: 88vh;
+    background: linear-gradient(150deg, #101318 0%, #0b0d12 100%);
+    border: 1px solid rgba(75,137,255,0.3);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 30px 90px rgba(0,0,0,0.9), 0 0 0 1px rgba(75,137,255,0.1);
+    /* Sharp metallic corner */
+    clip-path: polygon(0 0, calc(100% - 30px) 0, 100% 30px, 100% 100%, 0 100%);
+  }
+
+  /* Top-right metallic corner accent */
+  .plb-panel::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 0; height: 0;
+    border-style: solid;
+    border-width: 0 30px 30px 0;
+    border-color: transparent #4b89ff transparent transparent;
+    opacity: 0.8;
+    z-index: 10;
+  }
+
+  .plb-close {
+    position: absolute;
+    top: 1em; right: 1em;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: #fff;
+    width: 2.4em;
+    height: 2.4em;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 11;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .plb-close:hover {
+    background: rgba(75,137,255,0.2);
+    border-color: rgba(75,137,255,0.5);
+  }
+
+  .plb-close svg { width: 1em; height: 1em; }
+
+  /* Gallery (left) */
+  .plb-gallery {
+    width: 55%;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    background: #070910;
+    border-right: 1px solid rgba(75,137,255,0.12);
+  }
+
+  .plb-main-img-wrap {
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    min-height: 280px;
+  }
+
+  /* Scanline overlay on main image */
+  .plb-main-img-wrap::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,0) 0px, rgba(0,0,0,0) 3px, rgba(0,0,0,0.08) 3px, rgba(0,0,0,0.08) 4px);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  #plb-main-img {
+    max-width: 90%;
+    max-height: 380px;
+    object-fit: contain;
+    display: block;
+    transition: opacity 0.25s;
+    filter: brightness(1.02) contrast(1.05);
+  }
+
+  /* Metallic corner brackets on main image */
+  .plb-img-metal-corner {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-color: rgba(75,137,255,0.5);
+    border-style: solid;
+    z-index: 2;
+  }
+
+  .plb-img-metal-corner.tl { top: 12px; left: 12px; border-width: 2px 0 0 2px; }
+  .plb-img-metal-corner.tr { top: 12px; right: 12px; border-width: 2px 2px 0 0; }
+  .plb-img-metal-corner.bl { bottom: 12px; left: 12px; border-width: 0 0 2px 2px; }
+  .plb-img-metal-corner.br { bottom: 12px; right: 12px; border-width: 0 2px 2px 0; }
+
+  /* Thumbnail strip */
+  .plb-thumbs {
+    display: flex;
+    gap: 0.5em;
+    padding: 0.75em 1em;
+    background: rgba(0,0,0,0.3);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(75,137,255,0.3) transparent;
+  }
+
+  .plb-thumb {
+    width: 64px;
+    height: 54px;
+    object-fit: contain;
+    padding: 4px;
+    border: 1px solid rgba(75,137,255,0.2);
+    border-radius: 2px;
+    cursor: pointer;
+    opacity: 0.65;
+    transition: opacity 0.2s, border-color 0.2s;
+    background: rgba(0,0,0,0.4);
+    flex-shrink: 0;
+  }
+
+  .plb-thumb:hover,
+  .plb-thumb.active {
+    opacity: 1;
+    border-color: #4b89ff;
+  }
+
+  /* Info panel (right) */
+  .plb-info {
+    flex: 1;
+    padding: 2.5em 2em 2em;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    position: relative;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(75,137,255,0.2) transparent;
+  }
+
+  .plb-info-accent {
+    position: absolute;
+    top: 0; left: 2em; right: 2em;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #4b89ff, transparent);
+    opacity: 0.4;
+  }
+
+  .plb-category {
+    font-size: 0.65em;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #4b89ff;
+    margin: 0 0 0.5em;
+  }
+
+  .plb-title {
+    font-size: 1.25em;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.3;
+    margin: 0 0 1em;
+    padding-right: 2em; /* avoid close btn overlap */
+  }
+
+  .plb-desc {
+    font-size: 0.88em;
+    color: #999;
+    line-height: 1.7;
+    margin: 0 0 1.25em;
+    flex-shrink: 0;
+  }
+
+  .plb-specs {
+    list-style: none;
+    margin: 0 0 auto;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4em;
+  }
+
+  .plb-specs li {
+    font-size: 0.7em;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #4b89ff;
+    background: rgba(75,137,255,0.1);
+    border: 1px solid rgba(75,137,255,0.3);
+    padding: 0.3em 0.75em;
+    border-radius: 2px;
+  }
+
+  .plb-wa-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7em;
+    margin-top: 2em;
+    padding: 0.85em 1.75em;
+    background: linear-gradient(135deg, #25d366, #128c7e);
+    color: #fff;
+    font-size: 0.9em;
+    font-weight: 900;
+    text-decoration: none;
+    border-radius: 3px;
+    transition: transform 0.2s, box-shadow 0.3s;
+    box-shadow: 0 4px 16px rgba(37,211,102,0.3);
+    flex-shrink: 0;
+  }
+
+  .plb-wa-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(37,211,102,0.45);
+    color: #fff;
+  }
+
+  .plb-wa-btn svg { width: 1.2em; height: 1.2em; flex-shrink: 0; }
+
+  /* Responsive */
+  @media (max-width: 700px) {
+    .plb-panel {
+      flex-direction: column;
+      max-height: 92vh;
+    }
+
+    .plb-gallery {
+      width: 100%;
+      border-right: none;
+      border-bottom: 1px solid rgba(75,137,255,0.12);
+    }
+
+    .plb-main-img-wrap { min-height: 200px; }
+    #plb-main-img { max-height: 220px; }
+
+    .plb-info { padding: 1.5em; }
+  }
+</style>
+
+<script define:vars={{ subProductsJSON, waLink, WA_NUMBER: '908508886175' }}>
+  const subProducts = JSON.parse(subProductsJSON);
+  const overlay = document.getElementById('tekon-product-lb');
+  const backdrop = overlay?.querySelector('.plb-backdrop');
+  const closeBtn = overlay?.querySelector('.plb-close');
+  const mainImg = document.getElementById('plb-main-img');
+  const thumbsEl = document.getElementById('plb-thumbs');
+  const titleEl = document.getElementById('plb-title');
+  const descEl  = document.getElementById('plb-desc');
+  const specsEl = document.getElementById('plb-specs');
+  const waBtn   = document.getElementById('plb-wa');
+  const pageTitle = document.title.replace(' - TEKON','').trim();
+
+  function setMainImg(src, alt) {
+    if (!mainImg) return;
+    mainImg.style.opacity = '0';
+    setTimeout(() => {
+      mainImg.src = src;
+      mainImg.alt = alt || '';
+      mainImg.style.opacity = '1';
+    }, 150);
+  }
+
+  function buildThumbs(product) {
+    if (!thumbsEl) return;
+    thumbsEl.innerHTML = '';
+
+    const images = [];
+    if (product.imageUrl) images.push({ src: product.imageUrl, alt: product.name });
+    if (product.detailImages) {
+      product.detailImages.forEach(di => {
+        if (!images.find(x => x.src === di.src)) images.push(di);
+      });
+    }
+
+    if (images.length <= 1) {
+      thumbsEl.style.display = 'none';
+      return;
+    }
+
+    thumbsEl.style.display = 'flex';
+    images.forEach((img, i) => {
+      const el = document.createElement('img');
+      el.className = 'plb-thumb' + (i === 0 ? ' active' : '');
+      el.src = img.src;
+      el.alt = img.alt || '';
+      el.loading = 'lazy';
+      el.onerror = () => el.style.display = 'none';
+      el.addEventListener('click', () => {
+        thumbsEl.querySelectorAll('.plb-thumb').forEach(t => t.classList.remove('active'));
+        el.classList.add('active');
+        setMainImg(img.src, img.alt || '');
+      });
+      thumbsEl.appendChild(el);
+    });
+  }
+
+  function openProductLightbox(index) {
+    const p = subProducts[index];
+    if (!p || !overlay) return;
+
+    // Set main image
+    const firstImg = p.imageUrl || (p.detailImages?.[0]?.src) || '';
+    if (firstImg) setMainImg(firstImg, p.name);
+
+    // Build thumbnails
+    buildThumbs(p);
+
+    // Set text
+    if (titleEl) titleEl.textContent = p.name;
+    if (descEl)  descEl.textContent = p.description;
+
+    // Specs
+    if (specsEl) {
+      specsEl.innerHTML = '';
+      (p.specs || []).forEach(s => {
+        const li = document.createElement('li');
+        li.textContent = s;
+        specsEl.appendChild(li);
+      });
+      specsEl.style.display = (p.specs?.length) ? 'flex' : 'none';
+    }
+
+    // WA link with product-specific message
+    if (waBtn) {
+      const msg = encodeURIComponent(
+        `Merhaba TEKON yetkilisi, ${p.name} (${pageTitle}) ürününüz hakkında bilgi almak istiyorum, katalog iletmeniz mümkün müdür?`
+      );
+      waBtn.href = `https://wa.me/${WA_NUMBER}?text=${msg}`;
+    }
+
+    overlay.classList.add('open');
+    overlay.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    if (!overlay) return;
+    overlay.classList.remove('open');
+    overlay.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  // Wire card buttons
+  document.querySelectorAll('.pcard-detail-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = parseInt(btn.dataset.productIndex || '0', 10);
+      openProductLightbox(idx);
+    });
+  });
+
+  closeBtn?.addEventListener('click', closeLightbox);
+  backdrop?.addEventListener('click', closeLightbox);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeLightbox();
+  });
+</script>

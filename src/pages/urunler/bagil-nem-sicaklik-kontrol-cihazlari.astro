@@ -1,0 +1,45 @@
+---
+import ProductLayout from '../../layouts/ProductLayout.astro';
+
+const subProducts = [
+  {
+    name: "Duvar Tipi Nem ve Sıcaklık Kontrol Cihazı",
+    description: "Ortam nem ve sıcaklığını tek ekranda izleyen ve kontrol eden duvar tipi cihaz. Ayarlanabilir set noktaları, röle çıkışları ile nemlendirici/kurutucu ve ısıtıcı/soğutucu kontrolü. IP40 koruma.",
+    imageUrl: "/assets/products/humidity-sensor.png",
+    detailImages: [
+      { src: "/assets/products/humidity-sensor.png", alt: "Duvar Tipi Nem ve Sıcaklık Kontrol Cihazı" }
+    ],
+    specs: ["Duvar Tipi Montaj", "%0...100 RH", "−20°C / +80°C", "Çift Röle Çıkışlı"]
+  },
+  {
+    name: "Panel Tipi Nem ve Sıcaklık Kontrol Cihazı",
+    description: "DIN rail veya panel montajlı kompakt kontrol cihazı. Röle ve analog çıkışlar. Endüstriyel kurutma, klimatizasyon ve depo kontrol uygulamalarında kullanılır. RS485 Modbus RTU haberleşme.",
+    imageUrl: "/assets/products/humidity-sensor.png",
+    detailImages: [
+      { src: "/assets/products/humidity-sensor.png", alt: "Panel Tipi Nem Kontrol Cihazı" }
+    ],
+    specs: ["72x72 Panel Tipi", "RS485 Modbus RTU", "PID / ON-OFF Kontrol", "Dijital Çift Ekran"]
+  },
+  {
+    name: "Kanal Tipi Nem ve Sıcaklık Sensörü + Kontrolcü",
+    description: "HVAC kanallarına monte edilir. Nem ve sıcaklık ölçümünü kontrolcüyle entegre eder. Klima sistemleriyle doğrudan haberleşme imkânı. Uzun ömürlü polimer nem sensörü.",
+    imageUrl: "/assets/products/humidity-sensor.png",
+    detailImages: [
+      { src: "/assets/products/humidity-sensor.png", alt: "Kanal Tipi Nem ve Sıcaklık Sensörü" }
+    ],
+    specs: ["HVAC Kanal Tipi", "Polimer Nem Sensörü", "4-20 mA Çıkışlar", "IP65 Prob"]
+  }
+];
+---
+
+<ProductLayout
+  title="Bağıl Nem ve Sıcaklık Kontrol Cihazları"
+  description="Ortam, depo ve kanal uygulamalarında bağıl nem ile sıcaklığı aynı anda izleyen ve kontrol eden cihazlar. Röle, analog ve dijital (Modbus) çıkışlarla endüstriyel otomasyon sistemlerine entegrasyon."
+  prevLink="/urunler/universal-sinyal-transmitterleri"
+  prevTitle="Üniversal Sinyal Transmitterleri"
+  nextLink="/urunler/bagil-nem-sicaklik-transmitterleri"
+  nextTitle="Bağıl Nem ve Sıcaklık Transmitterleri"
+  waMessage="Merhaba TEKON yetkilisi, Bağıl Nem ve Sıcaklık Kontrol Cihazı ürünleriniz hakkında bilgi almak istiyorum, katalog iletmeniz mümkün müdür?"
+  subProducts={subProducts}
+  heroImageUrl="/assets/products/humidity-sensor.png"
+/>

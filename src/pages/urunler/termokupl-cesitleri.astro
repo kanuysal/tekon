@@ -1,0 +1,58 @@
+---
+import ProductLayout from '../../layouts/ProductLayout.astro';
+
+const subProducts = [
+  {
+    name: "Bayonet Termokupllar",
+    description: "Basit proseslerde tercih edilir. Sabit kablolu olarak üretilmektedir ve prosese yay sıkıştırmalı olarak monte edilir. Sensör kablosu prob görevi yapan metal borunun ağzında sıkıştırıldığından sızdırmazlık özelliği yoktur. Metal bloklara veya yüzeyine temas ettirilerek kullanılır. Standart rekor M12 x 1,5'dur.",
+    imageUrl: "/assets/products/termokupl-bayonet-thumb.png",
+    detailImages: [
+      { src: "/assets/products/termokupl-bayonet-thumb.png", alt: "Bayonet Termokupl Sensör" },
+      { src: "/assets/products/bayonet-termokupllar.jpg", alt: "Bayonet Termokupl Teknik Detay Şeması" }
+    ],
+    specs: ["Yay Sıkıştırmalı", "M12x1.5 Rekor", "Paslanmaz Çelik Prob", "Sabit Kablolu"]
+  },
+  {
+    name: "Portatif Termokupllar",
+    description: "Yüzey ve ortam sıcaklıklarının ölçümünde çok çeşitli proseslerde yaygın olarak kullanılmaktadır. Ergonomik tutma sapı ve esnek spiralli yapısı sayesinde anlık sıcaklık ölçümleri için idealdir. Sabit kablolu olarak üretilir.",
+    imageUrl: "/assets/products/termokupl-portatif-thumb.png",
+    detailImages: [
+      { src: "/assets/products/termokupl-portatif-thumb.png", alt: "Portatif Termokupl Sensör" },
+      { src: "/assets/products/portatif-termokupllar.jpg", alt: "Portatif Termokupl Teknik Çizim" }
+    ],
+    specs: ["Ergonomik Sap", "Yüzey & Ortam Ölçümü", "Spiralli Kablo", "Portatif Tip"]
+  },
+  {
+    name: "Rekorlu ve Diğer Termokupllar",
+    description: "Çok küçük boyutlarda yapılabilir olmasından dolayı birçok proseste yüzey ve ortam sıcaklıklarının ölçümünde yaygın olarak kullanılmaktadır. Vidalı rekor bağlantısı ile sızdırmazlık sağlar. Sabit kablolu olarak üretilir.",
+    imageUrl: "/assets/products/termokupl-rekorlu-thumb.png",
+    detailImages: [
+      { src: "/assets/products/termokupl-rekorlu-thumb.png", alt: "Rekorlu Termokupl Sensör" },
+      { src: "https://tekon.com.tr/images/u3170-r.png", alt: "Rekorlu Termokupl Görsel" }
+    ],
+    specs: ["Mini Boyut", "Vidalı Rekor", "Yüksek Hassasiyet", "Özelleştirilebilir Boy"]
+  },
+  {
+    name: "Kafalı Termokupllar",
+    description: "−200°C'den 2320°C'ye kadar değişik ağır endüstri proseslerinde yaygın olarak kullanılır. DIN 43729 A/B/C tipi alüminyum döküm kafaya sahiptir. IP67 koruma sınıfı ile zorlu çevre koşullarına dayanıklıdır.",
+    imageUrl: "/assets/products/termokupl-kafali-thumb.png",
+    detailImages: [
+      { src: "/assets/products/termokupl-kafali-thumb.png", alt: "Kafalı Termokupl Sensör" },
+      { src: "/assets/products/kafali-termokupllar.jpg", alt: "Kafalı Termokupl Şeması ve Çeşitleri" }
+    ],
+    specs: ["−200°C / +2320°C", "DIN 43710 & IEC 584", "IP67 Alüminyum Kafa", "Seramik / Metal Kılıf"]
+  }
+];
+---
+
+<ProductLayout
+  title="Termokupl Çeşitleri"
+  description="Endüstriyel proseslerde yüzey ve ortam sıcaklıklarının hassas ölçümü için geniş termokupl ürün yelpazemiz. DIN ve IEC standartlarında üretim, −200°C ile 2320°C arasında ölçüm kapasitesi."
+  prevLink="/urunler/seri-iletisim-adaptorleri"
+  prevTitle="Seri İletişim Adaptörleri"
+  nextLink="/urunler/rezistans-termometre-cesitleri"
+  nextTitle="Rezistans Termometre Çeşitleri"
+  waMessage="Merhaba TEKON yetkilisi, Termokupl ürünleriniz hakkında bilgi almak istiyorum, katalog iletmeniz mümkün müdür?"
+  subProducts={subProducts}
+  heroImageUrl="/assets/products/termokupl-kafali-thumb.png"
+/>

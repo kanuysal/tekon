@@ -1,0 +1,45 @@
+---
+import ProductLayout from '../../layouts/ProductLayout.astro';
+
+const subProducts = [
+  {
+    name: "USB / RS485 Dönüştürücü Adaptör",
+    description: "PC veya dizüstü bilgisayarın USB portunu Modbus RTU veya ASCII ile RS485 ağına bağlar. Sürücü gerektirmez (driver-free). 600 bps ile 921600 bps baud hızı. Galvanik izolasyon seçeneği.",
+    imageUrl: "/assets/products/serial-adapter.png",
+    detailImages: [
+      { src: "/assets/products/serial-adapter.png", alt: "USB / RS485 Dönüştürücü Adaptör" }
+    ],
+    specs: ["Tak & Çalıştır (Plug & Play)", "921.6 kbps Baud Rate", "3000V İzolasyon Koruma", "LED Durum Göstergesi"]
+  },
+  {
+    name: "RS232 / RS485 Dönüştürücü",
+    description: "Eski RS232 portlu sistemleri RS485 ağına bağlar. 1200 m'ye kadar iletim mesafesi. Otomatik veri yönü kontrolü. Endüstriyel ortamlara dayanıklı metal muhafaza. DIN ray montaj.",
+    imageUrl: "/assets/products/serial-adapter.png",
+    detailImages: [
+      { src: "/assets/products/serial-adapter.png", alt: "RS232 / RS485 Dönüştürücü" }
+    ],
+    specs: ["Otomatik Yön Kontrolü (Auto-Baud)", "1200 Metre İletim", "Alüminyum Metal Gövde", "DIN Ray Uyumlu"]
+  },
+  {
+    name: "Ethernet / Modbus TCP — RS485 Ağ Geçidi",
+    description: "Seri Modbus RTU cihazlarını Ethernet ağı üzerinden Modbus TCP'ye dönüştürür. SCADA, BMS ve endüstriyel IoT sistemleriyle entegrasyon. Web tabanlı konfigürasyon arayüzü.",
+    imageUrl: "/assets/products/serial-adapter.png",
+    detailImages: [
+      { src: "/assets/products/serial-adapter.png", alt: "Modbus TCP Gateway" }
+    ],
+    specs: ["Modbus RTU <-> Modbus TCP", "Dahili Web Sunucu", "10/100 Mbps Ethernet", "Endüstriyel IoT Uyumlu"]
+  }
+];
+---
+
+<ProductLayout
+  title="Seri İletişim Adaptörleri"
+  description="USB/RS232/RS485 ve Ethernet/Modbus TCP dönüştürücüler ile eski seri sistemleri modern endüstriyel ağlara bağlayın. Galvanik izolasyon seçenekleri, geniş baud hızı desteği ve DIN ray montaj."
+  prevLink="/urunler/gelismis-adim-kontrol-cihazlari"
+  prevTitle="Gelişmiş Adım Kontrol Cihazları"
+  nextLink="/urunler/termokupl-cesitleri"
+  nextTitle="Termokupl Çeşitleri"
+  waMessage="Merhaba TEKON yetkilisi, Seri İletişim Adaptörü ürünleriniz hakkında bilgi almak istiyorum, katalog iletmeniz mümkün müdür?"
+  subProducts={subProducts}
+  heroImageUrl="/assets/products/serial-adapter.png"
+/>

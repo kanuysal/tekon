@@ -1,0 +1,45 @@
+---
+import ProductLayout from '../../layouts/ProductLayout.astro';
+
+const subProducts = [
+  {
+    name: "PID Proses Kontrol Cihazı",
+    description: "Yüksek hassasiyetli PID algoritması ile sıcaklık, basınç, akış ve nem gibi tüm proses değişkenlerinin kontrolü. Evrensel giriş, çok fonksiyonlu röle çıkışı. Auto-tune PID özelliği.",
+    imageUrl: "/assets/products/pid-controller.png",
+    detailImages: [
+      { src: "/assets/products/pid-controller.png", alt: "PID Proses Kontrol Cihazı" }
+    ],
+    specs: ["Akıllı Auto-Tune PID", "0.1% Ölçüm Hassasiyeti", "4-20 mA Kontrol Çıkışı", "Modbus RTU"]
+  },
+  {
+    name: "Çift Döngülü (Kaskad) PID Kontrol Cihazı",
+    description: "İki bağımsız PID döngüsünü kaskad veya bağımsız modda çalıştırır. Tek cihazla iki proses değişkeninin eş zamanlı kontrolü. Enerji tasarrufu için tahmin edici kontrol.",
+    imageUrl: "/assets/products/pid-controller.png",
+    detailImages: [
+      { src: "/assets/products/pid-controller.png", alt: "Çift Döngülü PID Kontrol Cihazı" }
+    ],
+    specs: ["Kaskad Kontrol Döngüsü", "Çift Evrensel Giriş", "Vana Pozisyoner Çıkışı", "Math Fonksiyonları"]
+  },
+  {
+    name: "Fuzzy-PID Hibrit Kontrol Cihazı",
+    description: "Bulanık mantık + PID kombinasyonu ile doğrusal olmayan proseslerde üstün kontrol performansı. Yüksek sürümlü algoritma, hızlı yanıt süresi ve düşük aşım (overshoot).",
+    imageUrl: "/assets/products/pid-controller.png",
+    detailImages: [
+      { src: "/assets/products/pid-controller.png", alt: "Fuzzy-PID Kontrol Cihazı" }
+    ],
+    specs: ["Fuzzy Logic + PID", "Sıfır Aşım (No Overshoot)", "Dinamik Adaptasyon", "Grafik Bar-Görsel"]
+  }
+];
+---
+
+<ProductLayout
+  title="Gelişmiş Proses Kontrol Cihazları"
+  description="PID, kaskad ve Fuzzy-PID algoritmaları ile sıcaklık, basınç, akış ve nem gibi tüm proses değişkenlerini hassas şekilde kontrol eden gelişmiş endüstriyel kontrol cihazları."
+  prevLink="/urunler/zamanlamali-sicaklik-kontrol-cihazlari"
+  prevTitle="Zamanlamalı Sıcaklık Kontrol Cihazları"
+  nextLink="/urunler/gelismis-adim-kontrol-cihazlari"
+  nextTitle="Gelişmiş Adım Kontrol Cihazları"
+  waMessage="Merhaba TEKON yetkilisi, Gelişmiş Proses Kontrol Cihazı ürünleriniz hakkında bilgi almak istiyorum, katalog iletmeniz mümkün müdür?"
+  subProducts={subProducts}
+  heroImageUrl="/assets/products/pid-controller.png"
+/>

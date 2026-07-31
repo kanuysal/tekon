@@ -1,0 +1,45 @@
+---
+import ProductLayout from '../../layouts/ProductLayout.astro';
+
+const subProducts = [
+  {
+    name: "Standart Sıcaklık Kontrol Cihazları",
+    description: "ON/OFF ve PID kontrol modları. 1/8 DIN ve 1/4 DIN panel boyutları. Evrensel giriş (TC, RTD, mV, mA). Röle, SSR sürücü ve analog çıkış seçenekleri. Otomatik-Manuel mod geçişi.",
+    imageUrl: "/assets/products/pid-controller.png",
+    detailImages: [
+      { src: "/assets/products/pid-controller.png", alt: "Standart Sıcaklık Kontrol Cihazı" }
+    ],
+    specs: ["ON/OFF & Auto-Tune PID", "Evrensel Girişli", "Röle / SSR Çıkışı", "48x48 / 96x96 Panel"]
+  },
+  {
+    name: "Zamanlayıcılı Sıcaklık Kontrol Cihazı",
+    description: "Yerleşik programlanabilir zamanlayıcı ile sıcaklık ve zaman kontrolü birleştirilmiştir. Isıl işlem fırınları, pastörizasyon ve sterilizasyon prosesleri için idealdir. 99 adımlı profil programlama.",
+    imageUrl: "/assets/products/pid-controller.png",
+    detailImages: [
+      { src: "/assets/products/pid-controller.png", alt: "Zamanlayıcılı Sıcaklık Kontrol Cihazı" }
+    ],
+    specs: ["Dahili Zamanlayıcı", "Ramp / Soak Profili", "Kuru Kontak Girişleri", "Sesli Alarm Çıkışı"]
+  },
+  {
+    name: "Alarm Çıkışlı Sıcaklık Kontrol Cihazı",
+    description: "Çoklu alarm sınırı ayarı ve röle alarm çıkışı ile proses güvenliğini artırır. Konfigüre edilebilir üst/alt alarm ve band alarmları. Akustik ve görsel uyarı seçenekleri.",
+    imageUrl: "/assets/products/pid-controller.png",
+    detailImages: [
+      { src: "/assets/products/pid-controller.png", alt: "Alarm Çıkışlı Sıcaklık Kontrol Cihazı" }
+    ],
+    specs: ["Bağımsız 3 Alarm Rölesi", "Yüksek/Düşük Band Alarmları", "RS485 İletişim", "Çift LED Ekran"]
+  }
+];
+---
+
+<ProductLayout
+  title="Zamanlamalı Sıcaklık Kontrol Cihazları"
+  description="Standart ve zamanlayıcılı PID sıcaklık kontrol cihazları. Isıl işlem fırınları, pastörizasyon ve endüstriyel ısı prosesleri için çok adımlı profil programlama ve alarm yönetimi."
+  prevLink="/urunler/bagil-nem-sicaklik-transmitterleri"
+  prevTitle="Bağıl Nem ve Sıcaklık Transmitterleri"
+  nextLink="/urunler/gelismis-proses-kontrol-cihazlari"
+  nextTitle="Gelişmiş Proses Kontrol Cihazları"
+  waMessage="Merhaba TEKON yetkilisi, Zamanlamalı Sıcaklık Kontrol Cihazı ürünleriniz hakkında bilgi almak istiyorum, katalog iletmeniz mümkün müdür?"
+  subProducts={subProducts}
+  heroImageUrl="/assets/products/pid-controller.png"
+/>

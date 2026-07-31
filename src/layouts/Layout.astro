@@ -1,0 +1,155 @@
+---
+import Symbols from '../components/Symbols.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  section?: string;
+}
+
+const { 
+  title = "TEKON - Endüstriyel Ölçüm, Sıcaklık Sensörleri & Otomasyon Sistemleri", 
+  description = "TEKON 2009'dan beri Bursa'da yüksek hassasiyetli termokupllar, rezistans termometreler (PT100), sıcaklık ve seviye transmitterleri, proses ve nem kontrol cihazları üretmektedir.", 
+  section = "home" 
+} = Astro.props;
+
+const siteKeywords = "TEKON, termokupl çeşitleri, rezistans termometre, PT100 sensör, sıcaklık transmitteri, seviye transmitteri, proses kontrol cihazı, nem kontrol cihazı, kompanzasyon kablosu, seri iletişim adaptörü, Bursa otomasyon, endüstriyel sıcaklık sensörleri";
+---
+
+<!doctype html>
+<html lang="tr" class="first">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="description" content={description} />
+    <meta name="keywords" content={siteKeywords}>
+    <meta itemprop="name" content={title} />
+    <meta name="robots" content="index, follow">
+    <meta name="GOOGLEBOT" content="index, follow" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <title>{title}</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:site_name" content="TEKON Endüstriyel Kontrol Sistemleri"> 
+    <meta property="og:title" content={title}>
+    <meta property="og:type" content="website">
+    <meta property="og:description" content={description}>
+    <meta property="og:image" content="/og.jpg">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content={title}>
+    <meta name="twitter:description" content={description}>
+    <meta name="twitter:image" content="/og.jpg">
+
+    <!-- Schema.org JSON-LD Structured Data for Google -->
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "TEKON Teknolojik Endüstriyel Kontrol Sistemleri",
+      "description": description,
+      "logo": "/favicon.svg",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+90-224-453-6177",
+        "contactType": "customer service",
+        "email": "info@tekon.com.tr",
+        "areaServed": "TR",
+        "availableLanguage": "Turkish"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Üçevler Mah. Ahıska Cad. No:141/C",
+        "addressLocality": "Nilüfer",
+        "addressRegion": "Bursa",
+        "addressCountry": "TR"
+      }
+    })} />
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="/css/critical-styles.css">
+    <link rel="stylesheet" href="/css/styles.css">
+
+    <style is:inline>
+      /* Snappier opening and routing overrides */
+      body {
+        opacity: 0;
+        background-color: #000;
+        transition: opacity 0.3s ease-in-out;
+      }
+      body.cssloaded {
+        opacity: 1;
+      }
+      #mainHeader.open, #mainHeader.close {
+        pointer-events: all;
+        z-index: 9999;
+      }
+      #mainHeader.open nav, #mainHeader.close nav {
+        z-index: 10000;
+      }
+      body.menuOpen {
+        overflow: hidden;
+      }
+      body.menuOpen #shell {
+        opacity: 0 !important;
+        transition: opacity 0.3s ease-in-out;
+      }
+      
+      /* Navigation Force Override */
+      a {
+        cursor: pointer;
+      }
+    </style>
+
+    <script is:inline>
+      window.site_path = '/';
+      
+      // Force direct navigation to avoid SPA routing clashes with legacy module JS
+      document.addEventListener('click', function(e) {
+          var link = e.target.closest('a');
+          if (link && link.getAttribute('href') && !link.getAttribute('target') && !link.hasAttribute('download')) {
+              var href = link.getAttribute('href');
+              if (href.startsWith('.') || href.startsWith('/') || href.includes(window.location.host)) {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  window.location.href = href;
+              }
+          }
+      }, true);
+    </script>
+  </head>
+  <body data-section={section}>
+    <Symbols />
+    
+    <div id="canvas_wrapper"><canvas id="glCanvas"></canvas></div>
+    
+    <Header />
+    
+    <main id="shell">
+      <slot />
+    </main>
+    
+    <Footer />
+
+    <script is:inline>
+      document.addEventListener('DOMContentLoaded', function() {
+          document.body.classList.add('cssloaded');
+      });
+      window.addEventListener('load', function() {
+        setTimeout(function() {
+          var section = document.querySelector('section');
+          if (section) section.classList.add('show');
+        }, 300);
+      });
+    </script>
+    <Fragment set:html='<script type="module" src="/js/main.js"></script>' />
+  </body>
+</html>

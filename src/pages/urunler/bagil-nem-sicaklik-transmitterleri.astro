@@ -1,0 +1,45 @@
+---
+import ProductLayout from '../../layouts/ProductLayout.astro';
+
+const subProducts = [
+  {
+    name: "Duvar Tipi Nem ve Sıcaklık Transmitteri",
+    description: "Ortam nem ve sıcaklığını 4-20 mA veya 0-10 V analog çıkışa dönüştürür. Kapasite esaslı polimer nem sensörü, ±2% RH hassasiyet. BEMS ve BMS sistemleriyle uyumlu.",
+    imageUrl: "/assets/products/humidity-sensor.png",
+    detailImages: [
+      { src: "/assets/products/humidity-sensor.png", alt: "Duvar Tipi Nem ve Sıcaklık Transmitteri" }
+    ],
+    specs: ["±2% RH Hassasiyet", "4-20 mA / 0-10 V", "Duvar Tipi", "BMS Uyumlu"]
+  },
+  {
+    name: "Kanal Tipi Nem ve Sıcaklık Transmitteri",
+    description: "HVAC hava kanallarına monte edilen prob tipi transmitter. Nem ve sıcaklık için ayrı ayrı 4-20 mA çıkışlar. RS485 Modbus RTU haberleşme opsiyonu. Uzun prob seçenekleri.",
+    imageUrl: "/assets/products/humidity-sensor.png",
+    detailImages: [
+      { src: "/assets/products/humidity-sensor.png", alt: "Kanal Tipi Nem ve Sıcaklık Transmitteri" }
+    ],
+    specs: ["Flanşlı Montaj", "RS485 Modbus RTU", "IP65 Alüminyum/Plastik Kafa", "Filtreli Prob Ucu"]
+  },
+  {
+    name: "Dış Ortam Nem ve Sıcaklık Transmitteri",
+    description: "Hava koşullarına karşı dayanıklı IP65 koruma. Meteoroloji, tarımsal izleme ve dış mekân endüstriyel uygulamalar için tasarlandı. Işınım koruyuculu prob seçeneği.",
+    imageUrl: "/assets/products/humidity-sensor.png",
+    detailImages: [
+      { src: "/assets/products/humidity-sensor.png", alt: "Dış Ortam Nem ve Sıcaklık Transmitteri" }
+    ],
+    specs: ["IP65 Dış Mekân", "Güneş Siperliği (Solar Shield)", "−40°C / +80°C", "Çift Analog Çıkış"]
+  }
+];
+---
+
+<ProductLayout
+  title="Bağıl Nem ve Sıcaklık Transmitterleri"
+  description="Ortam, kanal ve dış mekân uygulamalarında bağıl nem ile sıcaklığı 4-20 mA veya RS485 Modbus dijital sinyaline dönüştüren yüksek hassasiyetli transmitterler."
+  prevLink="/urunler/bagil-nem-sicaklik-kontrol-cihazlari"
+  prevTitle="Bağıl Nem ve Sıcaklık Kontrol Cihazları"
+  nextLink="/urunler/zamanlamali-sicaklik-kontrol-cihazlari"
+  nextTitle="Zamanlamalı Sıcaklık Kontrol Cihazları"
+  waMessage="Merhaba TEKON yetkilisi, Bağıl Nem ve Sıcaklık Transmitteri ürünleriniz hakkında bilgi almak istiyorum, katalog iletmeniz mümkün müdür?"
+  subProducts={subProducts}
+  heroImageUrl="/assets/products/humidity-sensor.png"
+/>

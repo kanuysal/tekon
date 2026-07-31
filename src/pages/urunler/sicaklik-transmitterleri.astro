@@ -1,0 +1,38 @@
+---
+import ProductLayout from '../../layouts/ProductLayout.astro';
+
+const subProducts = [
+  {
+    name: "TT05 — 2-Telli Programlanabilir Sıcaklık Transmitteri",
+    description: "DIN rayına montaj edilebilen kompakt tasarım. Termoçift ve RTD girişi desteği. 4-20 mA çıkış. HART protokolü seçeneği. −40°C ile +85°C çalışma sıcaklığı. Gelişmiş programlama ve kalibrasyon imkânı.",
+    imageUrl: "/assets/products/tt05-thumb.jpg",
+    detailImages: [
+      { src: "/assets/products/tt05-thumb.jpg", alt: "TT05 Sıcaklık Transmitteri" },
+      { src: "https://tekon.com.tr/images/tt05ws03.jpg", alt: "TT05 Montaj ve Klemens Yapısı" }
+    ],
+    specs: ["DIN Ray Montaj", "4-20 mA / HART", "RTD & TC Girişli", "Galvanik İzolasyon"]
+  },
+  {
+    name: "TT06 — 2-Telli Programlanabilir Sıcaklık Transmitteri",
+    description: "Kafa montajlı (head-mount) kompakt sıcaklık transmitteri. Çoklu giriş tipi desteği: TC, RTD, mV, Ohm. 4-20 mA çıkış ile HART haberleşme. Proses koşullarına göre özelleştirilebilir.",
+    imageUrl: "/assets/products/tt06-thumb.jpg",
+    detailImages: [
+      { src: "/assets/products/tt06-thumb.jpg", alt: "TT06 Sıcaklık Transmitteri" },
+      { src: "https://tekon.com.tr/images/tt06ws01.jpg", alt: "TT06 Kafa İçi Montaj Görseli" }
+    ],
+    specs: ["B Tipi Kafa İçi", "4-20 mA Çıkış", "Çoklu Giriş Desteği", "−40°C / +85°C"]
+  }
+];
+---
+
+<ProductLayout
+  title="Sıcaklık Transmitterleri"
+  description="Endüstriyel ortamlarda sıcaklık sinyalini 4-20 mA analog çıkışa veya HART dijital protokolüne dönüştüren 2-telli programlanabilir transmitterler. DIN ray ve kafa montaj seçenekleri."
+  prevLink="/urunler/termokupl-kompanzasyon-kablolari"
+  prevTitle="Termokupl Kompanzasyon Kabloları"
+  nextLink="/urunler/seviye-transmitterleri"
+  nextTitle="Seviye Transmitterleri"
+  waMessage="Merhaba TEKON yetkilisi, Sıcaklık Transmitteri ürünleriniz hakkında bilgi almak istiyorum, katalog iletmeniz mümkün müdür?"
+  subProducts={subProducts}
+  heroImageUrl="/assets/products/tt05-thumb.jpg"
+/>

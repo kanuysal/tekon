@@ -1,0 +1,45 @@
+---
+import ProductLayout from '../../layouts/ProductLayout.astro';
+
+const subProducts = [
+  {
+    name: "Hidrostatik Seviye Transmitteri",
+    description: "Sıvı dolu tanklarda daldırma yöntemiyle seviye ölçümü. 4-20 mA çıkış. Paslanmaz çelik diyafram, gıda ve kimya proseslerine uygun. 0-10 mbar ile 0-10 bar ölçüm aralığı seçenekleri.",
+    imageUrl: "/assets/products/level-transmitter.png",
+    detailImages: [
+      { src: "/assets/products/level-transmitter.png", alt: "Hidrostatik Seviye Transmitteri" }
+    ],
+    specs: ["Daldırma Tipi", "4-20 mA / HART", "316L Paslanmaz Diyafram", "IP68 Koruma"]
+  },
+  {
+    name: "Ultrasonik Seviye Transmitteri",
+    description: "Temas gerektirmeyen ultrasonik ölçüm prensibi. Katı, sıvı ve toz malzemelerde seviye tespiti. 4-20 mA ve röle çıkışı. IP67 koruma sınıfı, endüstriyel dayanım.",
+    imageUrl: "/assets/products/level-transmitter.png",
+    detailImages: [
+      { src: "/assets/products/level-transmitter.png", alt: "Ultrasonik Seviye Transmitteri" }
+    ],
+    specs: ["Temassız Ölçüm", "0.3m - 15m Ölçüm", "RS485 Modbus", "Sıcaklık Kompanzasyonlu"]
+  },
+  {
+    name: "Radar Seviye Transmitteri",
+    description: "Yüksek hassasiyetli FMCW radar teknolojisi. Yüksek basınç ve sıcaklık altında güvenilir ölçüm. Korozif ve yoğun buhar ortamlarına uygun. HART ve Modbus haberleşme.",
+    imageUrl: "/assets/products/level-transmitter.png",
+    detailImages: [
+      { src: "/assets/products/level-transmitter.png", alt: "Radar Seviye Transmitteri" }
+    ],
+    specs: ["80 GHz FMCW Radar", "Yoğun Buhar & Toz Uyumu", "±1 mm Hassasiyet", "Ex-Proof Seçeneği"]
+  }
+];
+---
+
+<ProductLayout
+  title="Seviye Transmitterleri"
+  description="Endüstriyel tank ve silolarda sıvı, toz ve katı malzeme seviyesini ölçen transmitterler. Hidrostatik, ultrasonik ve radar ölçüm teknolojileri. 4-20 mA, HART ve Modbus haberleşme desteği."
+  prevLink="/urunler/sicaklik-transmitterleri"
+  prevTitle="Sıcaklık Transmitterleri"
+  nextLink="/urunler/universal-sinyal-transmitterleri"
+  nextTitle="Üniversal Sinyal Transmitterleri"
+  waMessage="Merhaba TEKON yetkilisi, Seviye Transmitteri ürünleriniz hakkında bilgi almak istiyorum, katalog iletmeniz mümkün müdür?"
+  subProducts={subProducts}
+  heroImageUrl="/assets/products/level-transmitter.png"
+/>

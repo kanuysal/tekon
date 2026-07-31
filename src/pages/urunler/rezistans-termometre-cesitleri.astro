@@ -1,0 +1,54 @@
+---
+import ProductLayout from '../../layouts/ProductLayout.astro';
+
+const subProducts = [
+  {
+    name: "Bayonet Rezistans Termometreler",
+    description: "Basit proseslerde yüzey ve ortam sıcaklıklarının ölçümünde kullanılır. Sabit kablolu, yay sıkıştırmalı montaj. Standart rekor M12 x 1,5. Paslanmaz çelik koruyucu tüp ile yüksek temas alanı sağlar.",
+    imageUrl: "/assets/products/bayonet-rezistans-termometre.jpg",
+    detailImages: [
+      { src: "/assets/products/bayonet-rezistans-termometre.jpg", alt: "Bayonet Rezistans Termometre" }
+    ],
+    specs: ["PT100 / PT1000", "Yay Sıkıştırmalı", "M12x1.5 Rekor", "Paslanmaz Kılıf"]
+  },
+  {
+    name: "Portatif Rezistans Termometreler",
+    description: "Gerek yüzey gerekse ortam sıcaklıklarının ölçümünde çeşitli proseslerde yaygın olarak kullanılmaktadır. Sabit kablolu olarak üretilir. Hassas ve hızlı sıcaklık okuması için idealdir.",
+    imageUrl: "/assets/products/portatif-rezistans-termometre.jpg",
+    detailImages: [
+      { src: "/assets/products/portatif-rezistans-termometre.jpg", alt: "Portatif Rezistans Termometre" }
+    ],
+    specs: ["PT100 Sınıf A", "Ergonomik Sap", "Yüzey & Daldırma", "Esnek Kablo"]
+  },
+  {
+    name: "Rekorlu Rezistans Termometreler",
+    description: "Küçük boyutlarda yapılabilmesi nedeniyle birçok proseste yaygın kullanım alanı bulur. Sabit kablolu üretim, siparişte kablo boyu ve diş ölçüsü belirtilmelidir.",
+    imageUrl: "/assets/products/rekorlu-rezistans-termometre.jpg",
+    detailImages: [
+      { src: "/assets/products/rekorlu-rezistans-termometre.jpg", alt: "Rekorlu Rezistans Termometre" }
+    ],
+    specs: ["PT100 2/3/4 Telli", "G 1/2\" - G 1/4\" Rekor", "Kompakt Tasarım", "IP65"]
+  },
+  {
+    name: "Kafalı Rezistans Termometreler",
+    description: "−200°C ile +850°C arasında yüksek hassasiyetle sıcaklık ölçümü. PT100, PT500, PT1000 elemanlarıyla üretilir. DIN 43729 A/B/C tipi alüminyum döküm kafa, IP67 koruma.",
+    imageUrl: "/assets/products/kafali-rezistans-termometre.jpg",
+    detailImages: [
+      { src: "/assets/products/kafali-rezistans-termometre.jpg", alt: "Kafalı Rezistans Termometre" }
+    ],
+    specs: ["−200°C / +850°C", "PT100 / PT500 / PT1000", "IP67 Alüminyum Kafa", "Titreşime Dayanıklı"]
+  }
+];
+---
+
+<ProductLayout
+  title="Rezistans Termometre Çeşitleri"
+  description="PT100, PT500 ve PT1000 rezistans elemanlı sıcaklık sensörleri. −200°C ile +850°C arasında yüksek hassasiyetli ölçüm, DIN standartlarında üretim ve IP67 koruma seçenekleri."
+  prevLink="/urunler/termokupl-cesitleri"
+  prevTitle="Termokupl Çeşitleri"
+  nextLink="/urunler/termokupl-kompanzasyon-kablolari"
+  nextTitle="Termokupl Kompanzasyon Kabloları"
+  waMessage="Merhaba TEKON yetkilisi, Rezistans Termometre ürünleriniz hakkında bilgi almak istiyorum, katalog iletmeniz mümkün müdür?"
+  subProducts={subProducts}
+  heroImageUrl="/assets/products/kafali-rezistans-termometre.jpg"
+/>

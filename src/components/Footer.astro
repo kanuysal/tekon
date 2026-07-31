@@ -1,0 +1,67 @@
+---
+const kurumsalLinks = [
+  { href: "/kurumsal/biz-kimiz", label: "BİZ KİMİZ" },
+  { href: "/kurumsal/hedeflerimiz", label: "HEDEFLERİMİZ" },
+  { href: "/kurumsal/amacimiz", label: "AMACIMIZ" },
+  { href: "/kurumsal/ilkelerimiz", label: "İLKELERİMİZ" },
+  { href: "/kurumsal/arge", label: "AR-GE & MÜHENDİSLİK" },
+  { href: "/kurumsal/iletisim", label: "BİZE ULAŞIN" }
+];
+
+const urunLinks = [
+  { href: "/urunler/termokupl-cesitleri", label: "Termokupl Çeşitleri" },
+  { href: "/urunler/rezistans-termometre-cesitleri", label: "Rezistans Termometre Çeşitleri" },
+  { href: "/urunler/termokupl-kompanzasyon-kablolari", label: "Termokupl Kompanzasyon Kabloları" },
+  { href: "/urunler/sicaklik-transmitterleri", label: "Sıcaklık Transmitterleri" },
+  { href: "/urunler/seviye-transmitterleri", label: "Seviye Transmitterleri" },
+  { href: "/urunler/universal-sinyal-transmitterleri", label: "Üniversal Sinyal Transmitterleri" },
+  { href: "/urunler/bagil-nem-sicaklik-kontrol-cihazlari", label: "Bağıl Nem & Sıcaklık Kontrol Cihazları" },
+  { href: "/urunler/bagil-nem-sicaklik-transmitterleri", label: "Bağıl Nem & Sıcaklık Transmitterleri" },
+  { href: "/urunler/zamanlamali-sicaklik-kontrol-cihazlari", label: "Zamanlamalı Sıcaklık Kontrol Cihazları" },
+  { href: "/urunler/gelismis-proses-kontrol-cihazlari", label: "Gelişmiş Proses Kontrol Cihazları" },
+  { href: "/urunler/gelismis-adim-kontrol-cihazlari", label: "Gelişmiş Adım Kontrol Cihazları" },
+  { href: "/urunler/seri-iletisim-adaptorleri", label: "Seri İletişim Adaptörleri" }
+];
+---
+
+<footer id="footer">
+  <div class="footer_inner">
+    <div class="info">
+      <a href="/" class="footer-logo-a">
+        <img src="/assets/tekon-logo.svg" alt="TEKON Logo" class="footer-logo-img" />
+      </a>
+      <address>
+        <a href="mailto:info@tekon.com.tr">INFO@TEKON.COM.TR</a><br>
+        <a href="https://wa.me/908508886175" target="_blank" rel="noopener">WHATSAPP İLE İLETİŞİME GEÇİN</a>
+        <a class="address" href="https://www.google.com/maps/search/?api=1&query=Ucevler+Mah.+Ahiska+Cad.+No:141/C+Nilufer+Bursa+Turkey" rel="noopener" target="_blank">
+          Üçevler Mah. Ahıska Cad. No:141/C<br>NİLÜFER / BURSA / TURKEY
+        </a>
+        <br>
+        <a href="tel:+902244536177">TEL: +90 224 453 61 77</a><br>
+        <a href="tel:+902244536188">FAX: +90 224 453 61 88</a>
+      </address>
+    </div>
+    <nav>
+      <ul>
+        <!-- KURUMSAL as parent with 2-col sub-items -->
+        <li>
+          <a href="/kurumsal/biz-kimiz">KURUMSAL</a>
+          <ul class="two-col-grid">
+            {kurumsalLinks.map(link => (
+              <li><a href={link.href}>{link.label}</a></li>
+            ))}
+          </ul>
+        </li>
+        <!-- ÜRÜNLER as parent with 2-col sub-items -->
+        <li>
+          <a href="/urunler/termokupl-cesitleri">ÜRÜNLER</a>
+          <ul class="two-col-grid">
+            {urunLinks.map(link => (
+              <li><a href={link.href}>{link.label}</a></li>
+            ))}
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</footer>

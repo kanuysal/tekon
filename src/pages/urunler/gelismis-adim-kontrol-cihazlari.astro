@@ -1,0 +1,45 @@
+---
+import ProductLayout from '../../layouts/ProductLayout.astro';
+
+const subProducts = [
+  {
+    name: "Programlanabilir Profil / Adım Kontrol Cihazı",
+    description: "Çok adımlı sıcaklık-zaman profilleri programlanabilen kontrolcü. 30 programa kadar, her programda 99 adım desteği. Isıl işlem, kalsinasyon fırınları ve kritik proses otomasyonu için.",
+    imageUrl: "/assets/products/pid-controller.png",
+    detailImages: [
+      { src: "/assets/products/pid-controller.png", alt: "Programlanabilir Adım Kontrol Cihazı" }
+    ],
+    specs: ["30 Program / 99 Adım", "Rampa & Bekleme (Ramp/Soak)", "Guaranteed Soak İşlevi", "Olay Çıkışları (Event Relays)"]
+  },
+  {
+    name: "Sıcaklık Profil Kaydedici + Kontrolcü",
+    description: "Proses verilerini dahili belleğe kaydeder ve bilgisayara aktarır. PID kontrol + veri kayıt işlevleri tek cihazda. USB veya RS485 haberleşme. Grafik ekran üzerinde gerçek zamanlı profil izleme.",
+    imageUrl: "/assets/products/pid-controller.png",
+    detailImages: [
+      { src: "/assets/products/pid-controller.png", alt: "Profil Kaydedici ve Kontrolcü" }
+    ],
+    specs: ["Dahili Veri Kayıt (Data Logger)", "USB Aktarım", "TFT Renkli Grafik Ekran", "Trend Eğrisi İzleme"]
+  },
+  {
+    name: "Çok Bölgeli Sıcaklık Kontrol Sistemi",
+    description: "Tek kontrolcü ile birden fazla proses bölgesinin bağımsız yönetimi. Ekstrüzyon, bantlı fırınlar ve kalıp ısıtma sistemleri için optimize edilmiştir. Merkezi SCADA bağlantısı.",
+    imageUrl: "/assets/products/pid-controller.png",
+    detailImages: [
+      { src: "/assets/products/pid-controller.png", alt: "Çok Bölgeli Kontrol Sistemi" }
+    ],
+    specs: ["4/8/16 Bölge Kontrolü", "Senkronize Rampa", "Modbus TCP / RTU", "Merkezi SCADA Entegrasyonu"]
+  }
+];
+---
+
+<ProductLayout
+  title="Gelişmiş Adım Kontrol Cihazları"
+  description="Çok adımlı sıcaklık-zaman profillerini programlayabilen gelişmiş kontrolcüler. Isıl işlem, fırın ve kalıp ısıtma sistemlerinde çok bölgeli kontrolünü tek merkezden yönetin."
+  prevLink="/urunler/gelismis-proses-kontrol-cihazlari"
+  prevTitle="Gelişmiş Proses Kontrol Cihazları"
+  nextLink="/urunler/seri-iletisim-adaptorleri"
+  nextTitle="Seri İletişim Adaptörleri"
+  waMessage="Merhaba TEKON yetkilisi, Gelişmiş Adım Kontrol Cihazı ürünleriniz hakkında bilgi almak istiyorum, katalog iletmeniz mümkün müdür?"
+  subProducts={subProducts}
+  heroImageUrl="/assets/products/pid-controller.png"
+/>
